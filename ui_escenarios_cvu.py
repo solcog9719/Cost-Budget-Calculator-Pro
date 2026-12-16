@@ -11,6 +11,7 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 import numpy as np
 
+from engine.i18n import tr
 from engine.scenarios_cvu import CVU_PERIOD_FACTORS, compute_cvu_model, simulate_cost_quantity_scenarios
 from engine.storage import CostingRepository
 
@@ -41,10 +42,12 @@ class EscenariosCvuTab(ttk.Frame):
         parent: tk.Misc,
         repo: CostingRepository,
         on_status: Callable[[str], None],
+        get_lang: Callable[[], str] = lambda: "es",
     ) -> None:
         super().__init__(parent)
         self.repo = repo
         self.on_status = on_status
+        self.get_lang = get_lang
 
         self.price_deltas: dict[str, dict[str, float]] = {}
         self.qty_deltas: dict[str, dict[str, float]] = {}
@@ -52,13 +55,14 @@ class EscenariosCvuTab(ttk.Frame):
         self._build_ui()
 
     def _build_ui(self) -> None:
-        sub = ttk.Notebook(self)
-        sub.pack(fill="both", expand=True, padx=4, pady=4)
+        lang = self.get_lang()
+        self.sub_nb = ttk.Notebook(self)
+        self.sub_nb.pack(fill="both", expand=True, padx=4, pady=4)
 
-        self.tab_scen = ttk.Frame(sub)
-        self.tab_cvu = ttk.Frame(sub)
-        sub.add(self.tab_scen, text="  🎛️ Escenarios (Costos & Cantidades de Insumos)  ")
-        sub.add(self.tab_cvu, text="  ⚖️ Modelo Costo-Volumen-Utilidad (CVU)  ")
+        self.tab_scen = ttk.Frame(self.sub_nb)
+        self.tab_cvu = ttk.Frame(self.sub_nb)
+        for fr, ttl in zip((self.tab_scen, self.tab_cvu), tr(lang, "sc_subtabs")):
+            self.sub_nb.add(fr, text=f"  {ttl}  ")
 
         self._build_scenarios_panel()
         self._build_cvu_panel()
@@ -80,8 +84,11 @@ class EscenariosCvuTab(ttk.Frame):
         ttk.Entry(r1, textvariable=self.var_g_price, width=7).pack(side="left", padx=(0, 12))
         tk.Label(r1, text="Ajuste Global Cantidad (%):", bg=CARD, fg=TEXT, font=("Segoe UI", 8, "bold")).pack(side="left", padx=(0, 4))
         ttk.Entry(r1, textvariable=self.var_g_qty, width=7).pack(side="left", padx=(0, 12))
-        ttk.Button(r1, text="⚡ Simular Escenario", style="Accent.TButton", command=self._render_scenarios).pack(side="left", padx=4)
-        ttk.Button(r1, text="🧹 Resetear Todo", style="Ghost.TButton", command=self._reset_scenarios).pack(side="left", padx=4)
+        lang = self.get_lang()
+        self.btn_sc_sim = ttk.Button(r1, text=tr(lang, "sc_btn_sim"), style="Accent.TButton", command=self._render_scenarios)
+        self.btn_sc_sim.pack(side="left", padx=4)
+        self.btn_sc_rst = ttk.Button(r1, text=tr(lang, "sc_btn_rst"), style="Ghost.TButton", command=self._reset_scenarios)
+        self.btn_sc_rst.pack(side="left", padx=4)
 
         self.var_scen_kpi = tk.StringVar()
         tk.Label(r1, textvariable=self.var_scen_kpi, bg=CARD, fg=CYAN, font=("Segoe UI", 9, "bold")).pack(side="right")
@@ -95,7 +102,8 @@ class EscenariosCvuTab(ttk.Frame):
         ttk.Entry(r2, textvariable=self.var_i_ppct, width=7).pack(side="left", padx=(0, 10))
         tk.Label(r2, text="Δ Cantidad (%):", bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 3))
         ttk.Entry(r2, textvariable=self.var_i_qpct, width=7).pack(side="left", padx=(0, 10))
-        ttk.Button(r2, text="+ Aplicar Insumo", style="Success.TButton", command=self._add_supply_delta).pack(side="left", padx=4)
+        self.btn_sc_add = ttk.Button(r2, text=tr(lang, "sc_btn_add"), style="Success.TButton", command=self._add_supply_delta)
+        self.btn_sc_add.pack(side="left", padx=4)
 
         self.var_deltas_lbl = tk.StringVar(value="Sin ajustes individuales activos (solo globales).")
         tk.Label(ctrl, textvariable=self.var_deltas_lbl, bg=CARD, fg=WARN, font=("Segoe UI", 8), anchor="w").pack(fill="x", pady=(5, 0))
@@ -219,7 +227,7 @@ class EscenariosCvuTab(ttk.Frame):
             ax.set_yticklabels([r["name"][:22] for r in top_r], fontsize=7.5)
             ax.invert_yaxis()
             ax.legend(facecolor=CARD, edgecolor=BORDER, labelcolor=TEXT, fontsize=8)
-        ax.set_title("IMPACTO EN MARGEN POR PRODUCTO (%)", color=TEXT, fontsize=9.5, fontweight="bold")
+        ax.set_title(tr(self.get_lang(), "sc_ch"), color=TEXT, fontsize=9.5, fontweight="bold")
         canvas = FigureCanvasTkAgg(fig, master=self.scen_chart_wrap)
         canvas.draw()
         canvas.get_tk_widget().pack(fill="both", expand=True)
@@ -229,17 +237,20 @@ class EscenariosCvuTab(ttk.Frame):
         top = tk.Frame(self.tab_cvu, bg=PANEL, padx=10, pady=8)
         top.pack(fill="x")
 
-        self.var_cvu_per = tk.StringVar(value="Mensual")
+        lang = self.get_lang()
+        per_vals = tr(lang, "cvu_periods")
+        self.var_cvu_per = tk.StringVar(value=per_vals[0])
         self.var_cvu_profit = tk.StringVar(value="2000000")
 
         tk.Label(top, text="Periodo:", bg=PANEL, fg=TEXT, font=("Segoe UI", 9, "bold")).pack(side="left", padx=(0, 4))
-        cb_p = ttk.Combobox(top, textvariable=self.var_cvu_per, values=list(CVU_PERIOD_FACTORS.keys()), state="readonly", width=12)
-        cb_p.pack(side="left", padx=(0, 12))
-        cb_p.bind("<<ComboboxSelected>>", lambda _e: self._render_cvu())
+        self.cb_cvu_per = ttk.Combobox(top, textvariable=self.var_cvu_per, values=per_vals, state="readonly", width=12)
+        self.cb_cvu_per.pack(side="left", padx=(0, 12))
+        self.cb_cvu_per.bind("<<ComboboxSelected>>", lambda _e: self._render_cvu())
 
         tk.Label(top, text="Meta Utilidad Deseada ($):", bg=PANEL, fg=TEXT, font=("Segoe UI", 9, "bold")).pack(side="left", padx=(0, 4))
         ttk.Entry(top, textvariable=self.var_cvu_profit, width=14).pack(side="left", padx=(0, 8))
-        ttk.Button(top, text="⚖️ Calcular CVU", style="Accent.TButton", command=self._render_cvu).pack(side="left")
+        self.btn_cvu_calc = ttk.Button(top, text=tr(lang, "cvu_btn_calc"), style="Accent.TButton", command=self._render_cvu)
+        self.btn_cvu_calc.pack(side="left")
 
         self.cvu_kpi_row = ttk.Frame(self.tab_cvu)
         self.cvu_kpi_row.pack(fill="x", padx=6, pady=(6, 4))
@@ -252,15 +263,14 @@ class EscenariosCvuTab(ttk.Frame):
         body.columnconfigure(1, weight=1)
         body.rowconfigure(0, weight=1)
 
-        left_nb = ttk.Notebook(body)
-        left_nb.grid(row=0, column=0, sticky="nsew", padx=(0, 6))
+        self.cvu_left_nb = ttk.Notebook(body)
+        self.cvu_left_nb.grid(row=0, column=0, sticky="nsew", padx=(0, 6))
 
-        t_multi = ttk.Frame(left_nb)
-        t_uni = ttk.Frame(left_nb)
-        t_check = ttk.Frame(left_nb)
-        left_nb.add(t_multi, text="  Mix Multiproducto  ")
-        left_nb.add(t_uni, text="  Uniproducto  ")
-        left_nb.add(t_check, text="  Comprobacion PE  ")
+        t_multi = ttk.Frame(self.cvu_left_nb)
+        t_uni = ttk.Frame(self.cvu_left_nb)
+        t_check = ttk.Frame(self.cvu_left_nb)
+        for fr, ttl in zip((t_multi, t_uni, t_check), tr(lang, "cvu_subtabs")):
+            self.cvu_left_nb.add(fr, text=f"  {ttl}  ")
 
         self.tree_cvu_multi = ttk.Treeview(
             t_multi,
@@ -321,7 +331,10 @@ class EscenariosCvuTab(ttk.Frame):
         except ValueError:
             target_p = 0.0
 
-        cvu = compute_cvu_model(prods, fc_sum["total_mensual"], period_label=self.var_cvu_per.get(), target_profit=target_p)
+        p_idx = max(0, self.cb_cvu_per.current())
+        canon_periods = list(CVU_PERIOD_FACTORS.keys())
+        p_canon = canon_periods[p_idx] if p_idx < len(canon_periods) else "Mensual"
+        cvu = compute_cvu_model(prods, fc_sum["total_mensual"], period_label=p_canon, target_profit=target_p)
 
         for w in self.cvu_kpi_row.winfo_children():
             w.destroy()
@@ -400,7 +413,7 @@ class EscenariosCvuTab(ttk.Frame):
         ax.plot(xs, [v / 1e6 for v in cvu["curve_fixed"]], color=WARN, lw=1.6, linestyle="--", label="Costo Fijo ($ M)")
         if cvu["pe_total_units"] > 0:
             ax.scatter([cvu["pe_total_units"]], [cvu["pe_total_revenue"] / 1e6], color=CYAN, s=70, zorder=5, label=f"PE ({cvu['pe_total_units']:,.0f} u)")
-        ax.set_title(f"CURVA COSTO-VOLUMEN-UTILIDAD ({cvu['period_label'].upper()})", color=TEXT, fontsize=9.5, fontweight="bold")
+        ax.set_title(f"{tr(self.get_lang(), 'cvu_ch')} ({self.var_cvu_per.get().upper()})", color=TEXT, fontsize=9.5, fontweight="bold")
         ax.set_xlabel("Unidades Vendidas (Mix)", color=TEXT, fontsize=8)
         ax.set_ylabel("Millones ($)", color=TEXT, fontsize=8)
         ax.grid(True, linestyle="--", alpha=0.22, color=MUTED)
@@ -408,6 +421,22 @@ class EscenariosCvuTab(ttk.Frame):
         canvas = FigureCanvasTkAgg(fig, master=self.cvu_chart_wrap)
         canvas.draw()
         canvas.get_tk_widget().pack(fill="both", expand=True)
+
+    def apply_language(self, lang: str) -> None:
+        for idx, ttl in enumerate(tr(lang, "sc_subtabs")):
+            self.sub_nb.tab(idx, text=f"  {ttl}  ")
+        self.btn_sc_sim.configure(text=tr(lang, "sc_btn_sim"))
+        self.btn_sc_rst.configure(text=tr(lang, "sc_btn_rst"))
+        self.btn_sc_add.configure(text=tr(lang, "sc_btn_add"))
+
+        cur_p = max(0, self.cb_cvu_per.current())
+        p_opts = tr(lang, "cvu_periods")
+        self.cb_cvu_per["values"] = p_opts
+        self.var_cvu_per.set(p_opts[min(cur_p, len(p_opts) - 1)])
+        self.btn_cvu_calc.configure(text=tr(lang, "cvu_btn_calc"))
+        for idx, ttl in enumerate(tr(lang, "cvu_subtabs")):
+            self.cvu_left_nb.tab(idx, text=f"  {ttl}  ")
+        self.refresh()
 
     def refresh(self) -> None:
         sups = [s["name"] for s in self.repo.list_supplies()]

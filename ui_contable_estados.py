@@ -14,6 +14,7 @@ import numpy as np
 
 from engine.accounting import PAYMENT_METHODS
 from engine.costing import FIXED_COST_TYPES
+from engine.i18n import tr
 from engine.storage import CostingRepository
 
 BG = "#0F172A"
@@ -47,24 +48,26 @@ class SistemaContableTab(ttk.Frame):
         repo: CostingRepository,
         on_data_changed: Callable[[], None],
         on_status: Callable[[str], None],
+        get_lang: Callable[[], str] = lambda: "es",
     ) -> None:
         super().__init__(parent)
         self.repo = repo
         self.on_data_changed = on_data_changed
         self.on_status = on_status
+        self.get_lang = get_lang
         self._prod_map: dict[str, dict[str, Any]] = {}
         self._build_ui()
 
     def _build_ui(self) -> None:
-        sub = ttk.Notebook(self)
-        sub.pack(fill="both", expand=True, padx=4, pady=4)
+        lang = self.get_lang()
+        self.sub_nb = ttk.Notebook(self)
+        self.sub_nb.pack(fill="both", expand=True, padx=4, pady=4)
 
-        self.tab_pos = ttk.Frame(sub)
-        self.tab_fcp = ttk.Frame(sub)
-        self.tab_journal = ttk.Frame(sub)
-        sub.add(self.tab_pos, text="  🛒 Registro de Ventas (POS)  ")
-        sub.add(self.tab_fcp, text="  💸 Pago de Costos Fijos & Egresos  ")
-        sub.add(self.tab_journal, text="  📖 Libro Diario & Saldos Iniciales  ")
+        self.tab_pos = ttk.Frame(self.sub_nb)
+        self.tab_fcp = ttk.Frame(self.sub_nb)
+        self.tab_journal = ttk.Frame(self.sub_nb)
+        for fr, ttl in zip((self.tab_pos, self.tab_fcp, self.tab_journal), tr(lang, "acc_subtabs")):
+            self.sub_nb.add(fr, text=f"  {ttl}  ")
 
         self._build_pos_tab()
         self._build_fcp_tab()
@@ -107,9 +110,13 @@ class SistemaContableTab(ttk.Frame):
             tk.Label(r2, text=lbl, bg=CARD, fg=TEXT, font=("Segoe UI", 8, "bold")).pack(side="left", padx=(4, 2))
             w.pack(side="left", padx=(0, 8))
 
-        ttk.Checkbutton(r2, text="Descontar receta del Kardex (CPP)", variable=self.var_v_kardex).pack(side="left", padx=8)
-        ttk.Button(r2, text="🗑️ Anular Venta", style="Danger.TButton", command=self._delete_sale).pack(side="right", padx=3)
-        ttk.Button(r2, text="💾 Registrar Venta", style="Success.TButton", command=self._save_sale).pack(side="right", padx=3)
+        lang = self.get_lang()
+        self.chk_v_kardex = ttk.Checkbutton(r2, text=tr(lang, "acc_chk_kardex"), variable=self.var_v_kardex)
+        self.chk_v_kardex.pack(side="left", padx=8)
+        self.btn_v_del = ttk.Button(r2, text=tr(lang, "acc_btn_del_sale"), style="Danger.TButton", command=self._delete_sale)
+        self.btn_v_del.pack(side="right", padx=3)
+        self.btn_v_save = ttk.Button(r2, text=tr(lang, "acc_btn_sale"), style="Success.TButton", command=self._save_sale)
+        self.btn_v_save.pack(side="right", padx=3)
 
         self.var_pos_summary = tk.StringVar()
         tk.Label(self.tab_pos, textvariable=self.var_pos_summary, bg=BG, fg=OK, font=("Segoe UI", 9, "bold"), anchor="w").pack(fill="x", padx=8, pady=(0, 4))
@@ -164,9 +171,13 @@ class SistemaContableTab(ttk.Frame):
             tk.Label(r2, text=lbl, bg=CARD, fg=TEXT, font=("Segoe UI", 8, "bold")).pack(side="left", padx=(4, 2))
             w.pack(side="left", padx=(0, 8))
 
-        ttk.Button(r2, text="🗑️ Eliminar Pago", style="Danger.TButton", command=self._delete_fc_payment).pack(side="right", padx=3)
-        ttk.Button(r2, text="⚡ Causar Costos Fijos del Mes", style="Warn.TButton", command=self._post_monthly_fixed_costs).pack(side="right", padx=3)
-        ttk.Button(r2, text="💾 Registrar Pago / Gasto", style="Success.TButton", command=self._save_fc_payment).pack(side="right", padx=3)
+        lang = self.get_lang()
+        self.btn_fcp_del = ttk.Button(r2, text=tr(lang, "acc_btn_del_fcp"), style="Danger.TButton", command=self._delete_fc_payment)
+        self.btn_fcp_del.pack(side="right", padx=3)
+        self.btn_fcp_post = ttk.Button(r2, text=tr(lang, "acc_btn_post_fc"), style="Warn.TButton", command=self._post_monthly_fixed_costs)
+        self.btn_fcp_post.pack(side="right", padx=3)
+        self.btn_fcp_save = ttk.Button(r2, text=tr(lang, "acc_btn_fcp"), style="Success.TButton", command=self._save_fc_payment)
+        self.btn_fcp_save.pack(side="right", padx=3)
 
         self.tree_fcp = ttk.Treeview(self.tab_fcp, columns=["id", "fecha", "tipo", "con", "imp", "mp", "est", "nota"], show="headings", height=16)
         for cid, txt, w, anc in [
@@ -206,7 +217,8 @@ class SistemaContableTab(ttk.Frame):
             var = tk.StringVar()
             ttk.Entry(grid, textvariable=var, width=14).grid(row=r, column=c * 2 + 1, sticky="w", padx=(0, 12), pady=3)
             self._acfg_vars[k] = var
-        ttk.Button(grid, text="💾 Guardar Saldos", style="Success.TButton", command=self._save_accounting_cfg).grid(row=1, column=7, sticky="e", padx=4)
+        self.btn_bal_save = ttk.Button(grid, text=tr(self.get_lang(), "acc_btn_bal"), style="Success.TButton", command=self._save_accounting_cfg)
+        self.btn_bal_save.grid(row=1, column=7, sticky="e", padx=4)
 
         self.var_journal_check = tk.StringVar()
         tk.Label(self.tab_journal, textvariable=self.var_journal_check, bg=BG, fg=OK, font=("Segoe UI", 9, "bold"), anchor="w").pack(fill="x", padx=8, pady=(0, 4))
@@ -307,6 +319,18 @@ class SistemaContableTab(ttk.Frame):
         except Exception as exc:
             messagebox.showerror("Error", str(exc), parent=self)
 
+    def apply_language(self, lang: str) -> None:
+        for idx, ttl in enumerate(tr(lang, "acc_subtabs")):
+            self.sub_nb.tab(idx, text=f"  {ttl}  ")
+        self.chk_v_kardex.configure(text=tr(lang, "acc_chk_kardex"))
+        self.btn_v_save.configure(text=tr(lang, "acc_btn_sale"))
+        self.btn_v_del.configure(text=tr(lang, "acc_btn_del_sale"))
+        self.btn_fcp_save.configure(text=tr(lang, "acc_btn_fcp"))
+        self.btn_fcp_post.configure(text=tr(lang, "acc_btn_post_fc"))
+        self.btn_fcp_del.configure(text=tr(lang, "acc_btn_del_fcp"))
+        self.btn_bal_save.configure(text=tr(lang, "acc_btn_bal"))
+        self.refresh()
+
     def refresh(self) -> None:
         prods = self.repo.list_products()
         self._prod_map = {p["name"]: p for p in prods}
@@ -379,23 +403,29 @@ class SistemaContableTab(ttk.Frame):
 class EstadosFinancierosTab(ttk.Frame):
     """3 Financial Statements (Income Statement, Cash Flow, Balance Sheet) + Executive KPI Dashboard."""
 
-    def __init__(self, parent: tk.Misc, repo: CostingRepository) -> None:
+    def __init__(self, parent: tk.Misc, repo: CostingRepository, get_lang: Callable[[], str] = lambda: "es") -> None:
         super().__init__(parent)
         self.repo = repo
+        self.get_lang = get_lang
         self._build_ui()
 
     def _build_ui(self) -> None:
+        lang = self.get_lang()
         top = tk.Frame(self, bg=PANEL, padx=10, pady=6)
         top.pack(fill="x")
 
         self.var_from = tk.StringVar(value="")
         self.var_to = tk.StringVar(value="")
-        tk.Label(top, text="Filtrar Periodo P&L/Flujo — Desde (YYYY-MM-DD):", bg=PANEL, fg=TEXT, font=("Segoe UI", 8, "bold")).pack(side="left", padx=(0, 4))
+        self.lbl_fs_filter = tk.Label(top, text=tr(lang, "fs_lbl_filter"), bg=PANEL, fg=TEXT, font=("Segoe UI", 8, "bold"))
+        self.lbl_fs_filter.pack(side="left", padx=(0, 4))
         ttk.Entry(top, textvariable=self.var_from, width=11).pack(side="left", padx=(0, 8))
-        tk.Label(top, text="Hasta:", bg=PANEL, fg=TEXT, font=("Segoe UI", 8, "bold")).pack(side="left", padx=(0, 4))
+        self.lbl_fs_to = tk.Label(top, text=tr(lang, "fs_lbl_to"), bg=PANEL, fg=TEXT, font=("Segoe UI", 8, "bold"))
+        self.lbl_fs_to.pack(side="left", padx=(0, 4))
         ttk.Entry(top, textvariable=self.var_to, width=11).pack(side="left", padx=(0, 8))
-        ttk.Button(top, text="Aplicar Filtro", style="Accent.TButton", command=self.refresh).pack(side="left", padx=3)
-        ttk.Button(top, text="Ver Todo", style="Ghost.TButton", command=self._clear_filter).pack(side="left", padx=3)
+        self.btn_fs_apply = ttk.Button(top, text=tr(lang, "fs_btn_apply"), style="Accent.TButton", command=self.refresh)
+        self.btn_fs_apply.pack(side="left", padx=3)
+        self.btn_fs_all = ttk.Button(top, text=tr(lang, "fs_btn_all"), style="Ghost.TButton", command=self._clear_filter)
+        self.btn_fs_all.pack(side="left", padx=3)
 
         self.var_bal_badge = tk.StringVar()
         self.lbl_bal_badge = tk.Label(top, textvariable=self.var_bal_badge, bg=OK, fg="#052E16", font=("Segoe UI", 8, "bold"), padx=8, pady=3)
@@ -413,15 +443,14 @@ class EstadosFinancierosTab(ttk.Frame):
         body.rowconfigure(0, weight=1)
 
         # Left: 3 Financial Statements Tabs
-        st_nb = ttk.Notebook(body)
-        st_nb.grid(row=0, column=0, sticky="nsew", padx=(0, 6))
+        self.st_nb = ttk.Notebook(body)
+        self.st_nb.grid(row=0, column=0, sticky="nsew", padx=(0, 6))
 
-        t_er = ttk.Frame(st_nb)
-        t_cf = ttk.Frame(st_nb)
-        t_bs = ttk.Frame(st_nb)
-        st_nb.add(t_er, text=" 1. Estado de Resultados ")
-        st_nb.add(t_cf, text=" 2. Flujo de Caja ")
-        st_nb.add(t_bs, text=" 3. Balance General ")
+        t_er = ttk.Frame(self.st_nb)
+        t_cf = ttk.Frame(self.st_nb)
+        t_bs = ttk.Frame(self.st_nb)
+        for fr, ttl in zip((t_er, t_cf, t_bs), tr(lang, "fs_subtabs")):
+            self.st_nb.add(fr, text=f" {ttl} ")
 
         self.tree_er = self._make_statement_tree(t_er, ["Concepto P&L", "Importe ($)", "% Ventas"])
         self.tree_cf = self._make_statement_tree(t_cf, ["Concepto Flujo de Caja", "Importe ($)", "Observacion"])
@@ -449,6 +478,18 @@ class EstadosFinancierosTab(ttk.Frame):
         self.var_to.set("")
         self.refresh()
 
+    def apply_language(self, lang: str) -> None:
+        for idx, ttl in enumerate(tr(lang, "acc_subtabs")):
+            self.sub_nb.tab(idx, text=f"  {ttl}  ")
+        self.chk_v_kardex.configure(text=tr(lang, "acc_chk_kardex"))
+        self.btn_v_save.configure(text=tr(lang, "acc_btn_sale"))
+        self.btn_v_del.configure(text=tr(lang, "acc_btn_del_sale"))
+        self.btn_fcp_save.configure(text=tr(lang, "acc_btn_fcp"))
+        self.btn_fcp_post.configure(text=tr(lang, "acc_btn_post_fc"))
+        self.btn_fcp_del.configure(text=tr(lang, "acc_btn_del_fcp"))
+        self.btn_bal_save.configure(text=tr(lang, "acc_btn_bal"))
+        self.refresh()
+
     def refresh(self) -> None:
         df = self.var_from.get().strip() or None
         dt = self.var_to.get().strip() or None
@@ -468,16 +509,18 @@ class EstadosFinancierosTab(ttk.Frame):
             self.lbl_bal_badge.configure(bg=ERR, fg="#FFFFFF")
 
         # 6 KPI Cards
+        lang = self.get_lang()
+        k_t = tr(lang, "fs_kpis")
         for w in self.kpi_row.winfo_children():
             w.destroy()
-        rc_txt = f"{k['razon_corriente']:.2f}x" if k["razon_corriente"] is not None else "Sin PC"
+        rc_txt = f"{k['razon_corriente']:.2f}x" if k["razon_corriente"] is not None else "N/A"
         cards = [
-            ("VENTAS NETAS", _fmt(er["ventas_netas"]), f"Pedidos: {k['orders_count']} | Tkt: {_fmt(k['avg_ticket'])}", ACCENT),
-            ("MARGEN BRUTO / EBITDA", _pct(er["margen_bruto"]), f"EBITDA: {_fmt(er['ebitda'])} ({_pct(er['margen_ebitda'])})", OK if er["ebitda"] >= 0 else ERR),
-            ("UTILIDAD NETA", _fmt(er["utilidad_neta"]), f"Margen Neto: {_pct(er['margen_neto'])}", OK if er["utilidad_neta"] >= 0 else ERR),
-            ("SALDO FINAL EFECTIVO", _fmt(cf["saldo_final_efectivo"]), f"Flujo Neto: {_fmt(cf['flujo_neto'])}", CYAN),
-            ("INVENTARIO KARDEX (CPP)", _fmt(bs["inventarios_kardex"]), f"Capital Trab. Neto: {_fmt(k['capital_trabajo_neto'])}", WARN),
-            ("LIQUIDEZ / ROE", f"RC: {rc_txt}", f"ROE: {_pct(k['roe'])} | ROA: {_pct(k['roa'])}", OK if k["roe"] >= 0 else ERR),
+            (k_t[0], _fmt(er["ventas_netas"]), f"Orders: {k['orders_count']} | Avg: {_fmt(k['avg_ticket'])}", ACCENT),
+            (k_t[1], _pct(er["margen_bruto"]), f"EBITDA: {_fmt(er['ebitda'])} ({_pct(er['margen_ebitda'])})", OK if er["ebitda"] >= 0 else ERR),
+            (k_t[2], _fmt(er["utilidad_neta"]), f"Net %: {_pct(er['margen_neto'])}", OK if er["utilidad_neta"] >= 0 else ERR),
+            (k_t[3], _fmt(cf["saldo_final_efectivo"]), f"Net CF: {_fmt(cf['flujo_neto'])}", CYAN),
+            (k_t[4], _fmt(bs["inventarios_kardex"]), f"NWC: {_fmt(k['capital_trabajo_neto'])}", WARN),
+            (k_t[5], f"CR: {rc_txt}", f"ROE: {_pct(k['roe'])} | ROA: {_pct(k['roa'])}", OK if k["roe"] >= 0 else ERR),
         ]
         for idx, (lbl, val, sub, col) in enumerate(cards):
             c = tk.Frame(self.kpi_row, bg=CARD, highlightbackground=BORDER, highlightthickness=1)
@@ -570,27 +613,28 @@ class EstadosFinancierosTab(ttk.Frame):
             a.grid(True, linestyle="--", alpha=0.20, color=MUTED)
             return a
 
+        ch_t = tr(lang, "fs_charts")
         # 1. P&L
-        ax1 = _ax(1, "ESTADO DE RESULTADOS ($ M)")
-        lbl1 = ["Ventas", "Ut. Bruta", "EBITDA", "Ut. Neta"]
+        ax1 = _ax(1, ch_t[0])
+        lbl1 = ["Sales", "Gross", "EBITDA", "Net"]
         val1 = [er["ventas_netas"] / 1e6, er["utilidad_bruta"] / 1e6, er["ebitda"] / 1e6, er["utilidad_neta"] / 1e6]
         cols1 = [ACCENT, CYAN, OK if er["ebitda"] >= 0 else WARN, OK if er["utilidad_neta"] >= 0 else ERR]
         ax1.bar(lbl1, val1, color=cols1, width=0.52)
         ax1.axhline(0, color=MUTED, lw=0.8)
 
         # 2. Flujo de Caja
-        ax2 = _ax(2, "FLUJO DE CAJA ($ M)")
-        lbl2 = ["Saldo Ini", "Entradas", "Salidas", "Saldo Fin"]
+        ax2 = _ax(2, ch_t[1])
+        lbl2 = ["Open", "In", "Out", "Close"]
         val2 = [cf["saldo_inicial_efectivo"] / 1e6, cf["entradas_totales"] / 1e6, -cf["salidas_totales"] / 1e6, cf["saldo_final_efectivo"] / 1e6]
         ax2.bar(lbl2, val2, color=[MUTED, OK, ERR, CYAN], width=0.52)
         ax2.axhline(0, color=MUTED, lw=0.8)
 
         # 3. Balance General
-        ax3 = _ax(3, "ESTRUCTURA BALANCE ($ M)")
-        ax3.bar(["Activos", "Pasivos", "Patrimonio"], [bs["activos_totales"] / 1e6, bs["pasivos_totales"] / 1e6, bs["patrimonio_total"] / 1e6], color=[ACCENT, ERR, OK], width=0.5)
+        ax3 = _ax(3, ch_t[2])
+        ax3.bar(["Assets", "Liab.", "Equity"], [bs["activos_totales"] / 1e6, bs["pasivos_totales"] / 1e6, bs["patrimonio_total"] / 1e6], color=[ACCENT, ERR, OK], width=0.5)
 
         # 4. Top Productos por Ingreso
-        ax4 = _ax(4, "TOP PRODUCTOS VENDIDOS ($ M)")
+        ax4 = _ax(4, ch_t[3])
         top_p = fs["sales_by_product"][:6]
         if top_p:
             ax4.barh([p[0][:18] for p in top_p], [p[1] / 1e6 for p in top_p], color=WARN, height=0.55)
@@ -599,3 +643,12 @@ class EstadosFinancierosTab(ttk.Frame):
         canvas = FigureCanvasTkAgg(fig, master=self.chart_wrap)
         canvas.draw()
         canvas.get_tk_widget().pack(fill="both", expand=True)
+
+    def apply_language(self, lang: str) -> None:
+        self.lbl_fs_filter.configure(text=tr(lang, "fs_lbl_filter"))
+        self.lbl_fs_to.configure(text=tr(lang, "fs_lbl_to"))
+        self.btn_fs_apply.configure(text=tr(lang, "fs_btn_apply"))
+        self.btn_fs_all.configure(text=tr(lang, "fs_btn_all"))
+        for idx, ttl in enumerate(tr(lang, "fs_subtabs")):
+            self.st_nb.tab(idx, text=f" {ttl} ")
+        self.refresh()

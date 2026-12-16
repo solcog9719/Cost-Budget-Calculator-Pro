@@ -1,0 +1,67 @@
+# Kosten- & Budgetrechner Pro — Buchhaltung, Kardex & CVU
+
+🌐 **Sprache:** [English](README.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | **Deutsch** | [Italiano](README.it.md) | [日本語](README.ja.md) | [简体中文](README.zh.md)
+
+**Native Python-Desktop-Anwendung (`Tkinter + Pillow + Matplotlib`)** auf Basis von **SQLite** mit **Live-Umschalter für 8 Sprachen (`engine/i18n.py`)**. Migriert und erweitert Excel-Kalkulationsmodelle (`BARRILAZO.xlsm` / `BARRIL_V2`) in eine vollständige Suite für **Produktkalkulation (mit Fotos & Firmenlogo)**, **Einkaufsbuch & gleitenden Durchschnitt (Kardex CPP)**, **Kosten-/Mengenszenarien**, **Break-Even-Analyse (CVU)**, **POS-Buchhaltung** und **3 Finanzberichte + KPI-Dashboard**.
+
+---
+
+## Hauptfunktionen
+
+- **Firmenbranding & Produktfotos (`desktop_app.py` + Pillow):**
+  - Laden Sie ein benutzerdefiniertes **Firmenlogo** in die Kopfzeile und ändern Sie jederzeit den Firmennamen.
+  - Laden und verwalten Sie **Produktfotos** für jede Rezeptur (gespeichert in `data/media/`, sichtbar im visuellen Katalog und im Excel-Export).
+- **Stückkosten-Engine (`engine/costing.py`):**
+  - 5-Elemente-Stückliste (BOM): **Zutaten (`ING`)**, **Verpackung (`EMQ`)**, **Getränke (`BD`)**, **Direkte Arbeit (`MOD`)** inkl. Lohnzusatzfaktor (`1.4738`) und **Gemeinkosten (`CIF`)**.
+  - Gebinde-zu-Einheit-Umrechnung inkl. Schwundzuschlag (`precio_con_error = (precio_lote / unidades_lote) * (1 + margen_error)`).
+  - Umschaltbare Preisformel: **Handelsspanne auf Verkaufspreis** (`CPT / (1 - m)`) vs. **Aufschlag auf Kosten** (`CPT * (1 + m)`).
+  - Fixkostenumlage über 8 Zahlungsrhythmen + Arbeitstagskalender (`corregido`: `243` vs. `exacto_sheets`: `122`).
+- **Einkaufsbuch & Kardex CPP (`ui_kardex_compras.py` + `engine/kardex.py`):**
+  - Erfassung von Einkäufen inkl. Fracht, Lieferanten, Belegnummer und Zahlungsart (`efectivo`, `banco`, `credito`).
+  - Chronologisches **CPP-Bestandsbuch**, automatischer Rezeptabgang bei POS-Verkäufen, Engpasswarnungen, Lieferantenanalyse und Katalogsynchronisierung.
+- **Szenarien & Kosten-Volumen-Gewinn (`ui_escenarios_cvu.py` + `engine/scenarios_cvu.py`):**
+  - Globale und zutatenspezifische Sensitivität für **Preis (%)** und **Rezeptmenge (%)**.
+  - **Break-Even-Analyse** (Einprodukt & gewichtetes Mehrproduktportfolio) für `Monatlich`, `14-tägig` und `Wöchentlich` inkl. Sicherheitsmarge, `GAO` und CVU-Kurve.
+- **POS-Buchhaltung (`SistemaContableTab` + `engine/accounting.py`):**
+  - POS-Verkäufe mit automatischem Kardex-Abgang, Fixkostenzahlungen, Eröffnungssalden und **Journal mit doppelter Buchführung (`Soll == Haben`)**.
+- **3 Finanzberichte & KPI-Dashboard (`EstadosFinancierosTab`):**
+  - **GuV (Erfolgsrechnung)**, **Kapitalflussrechnung** und automatisch ausgeglichene **Bilanz (`SUMAS IGUALES = $0.00`)** sowie **9-Blatt-Excel-Export (`engine/storage.py`)**.
+
+---
+
+## Die 10 Tabs der Desktop-App
+
+| # | Tab | Inhalt |
+|---|---|---|
+| 1 | **Dashboard** | KPI-Karten + 4 Matplotlib-Diagramme (Preis vs. CPT, Kostenverteilung, Fixkosten, Stückgewinn) |
+| 2 | **Costeo (+ Foto)** | Produktfoto-Upload, Rezeptur-Builder (`ING/EMQ/BD/MOD/CIF`), Margen-/Aufschlagkalkulation |
+| 3 | **Catálogo** | Visuelle Produktkarten-Galerie + monatliches Verkaufsbudget & Break-Even |
+| 4 | **Insumos** | CRUD für Zutaten, Verpackung und Getränke mit Schwundmarge |
+| 5 | **MOD** | Lohnzusatzfaktor (`1.4738`), Arbeitstage, Stunden- und Minutensätze |
+| 6 | **Costos Fijos** | Periodisierte Fixkosten + Kategorieübersicht & editierbare CIF-Sätze |
+| 7 | **Compras & Kardex CPP** | Einkaufsbuch mit Fracht, Kardex CPP und Lieferantendiagramm |
+| 8 | **Escenarios & CVU** | Preis-/Mengensimulator + Ein-/Mehrprodukt-CVU und Break-Even-Kurve |
+| 9 | **Contabilidad (POS)** | POS-Verkäufe, Fixkostenzahlungen, Hauptbuchjournal & Eröffnungssalden |
+| 10 | **3 Estados Fin. & KPIs** | GuV, Cashflow, Bilanz, 6 Kennzahlenkarten & 4 Executive-Diagramme |
+
+---
+
+## Schnellstart & Tests
+
+```powershell
+git clone <REPOSITORY_URL>
+cd calculadora-costos-pro
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+.\.venv\Scripts\python.exe desktop_app.py
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+---
+
+## Dokumentation & Lizenz
+
+- [Arquitectura, Costeo, MOD y Fotos](docs/ARQUITECTURA_COSTEO_Y_BARRIL.md) · [Kardex y CVU](docs/KARDEX_Y_CVU.md) · [Contabilidad y Estados](docs/CONTABILIDAD_Y_ESTADOS.md) · [Guía del Usuario](docs/GUIA_USUARIO.md)
+- Veröffentlicht unter der [MIT-Lizenz](LICENSE).

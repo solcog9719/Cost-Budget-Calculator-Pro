@@ -156,3 +156,23 @@ def test_accounting_and_3_statements_balance(tmp_path):
     tot_debe = sum(j["debe"] for j in fs1["journal"])
     tot_haber = sum(j["haber"] for j in fs1["journal"])
     assert tot_debe == pytest.approx(tot_haber, abs=1e-4)
+
+
+def test_i18n_8_languages_completeness_and_prefs(tmp_path):
+    from engine.i18n import STRINGS, UI_LANGUAGES, load_ui_lang_pref, save_ui_lang_pref, tr
+
+    assert len(UI_LANGUAGES) == 8
+    es_keys = set(STRINGS["es"].keys())
+    for name, code in UI_LANGUAGES.items():
+        assert code in STRINGS, f"Missing language code {code} ({name})"
+        assert set(STRINGS[code].keys()) == es_keys, f"Key mismatch for {code}"
+        for k in es_keys:
+            es_val = STRINGS["es"][k]
+            cur_val = STRINGS[code][k]
+            if isinstance(es_val, list):
+                assert isinstance(cur_val, list) and len(cur_val) == len(es_val), f"{code}.{k} len mismatch"
+        assert len(tr(code, "tabs")) == 10
+
+    assert load_ui_lang_pref(tmp_path) == "Español"
+    save_ui_lang_pref(tmp_path, "日本語")
+    assert load_ui_lang_pref(tmp_path) == "日本語"

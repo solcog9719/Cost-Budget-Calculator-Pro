@@ -12,6 +12,7 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 
 from engine.accounting import PAYMENT_METHODS
+from engine.i18n import tr
 from engine.storage import CostingRepository
 
 BG = "#0F172A"
@@ -42,11 +43,13 @@ class KardexComprasTab(ttk.Frame):
         repo: CostingRepository,
         on_data_changed: Callable[[], None],
         on_status: Callable[[str], None],
+        get_lang: Callable[[], str] = lambda: "es",
     ) -> None:
         super().__init__(parent)
         self.repo = repo
         self.on_data_changed = on_data_changed
         self.on_status = on_status
+        self.get_lang = get_lang
 
         self._build_ui()
 
@@ -95,19 +98,21 @@ class KardexComprasTab(ttk.Frame):
             tk.Label(r2, text=lbl, bg=CARD, fg=TEXT, font=("Segoe UI", 8, "bold")).pack(side="left", padx=(4, 2))
             w.pack(side="left", padx=(0, 8))
 
-        ttk.Button(r2, text="⚡ Sincronizar Costos Catalogo desde CPP", style="Warn.TButton", command=self._sync_cpp_to_catalog).pack(side="right", padx=3)
-        ttk.Button(r2, text="💾 Registrar Movimiento", style="Success.TButton", command=self._save_movement).pack(side="right", padx=3)
+        lang = self.get_lang()
+        self.btn_k_sync = ttk.Button(r2, text=tr(lang, "k_btn_sync"), style="Warn.TButton", command=self._sync_cpp_to_catalog)
+        self.btn_k_sync.pack(side="right", padx=3)
+        self.btn_k_reg = ttk.Button(r2, text=tr(lang, "k_btn_reg"), style="Success.TButton", command=self._save_movement)
+        self.btn_k_reg.pack(side="right", padx=3)
 
         # Sub-notebook
-        sub = ttk.Notebook(self)
-        sub.pack(fill="both", expand=True, padx=6, pady=(0, 6))
+        self.sub_nb = ttk.Notebook(self)
+        self.sub_nb.pack(fill="both", expand=True, padx=6, pady=(0, 6))
 
-        self.tab_kardex = ttk.Frame(sub)
-        self.tab_libro = ttk.Frame(sub)
-        self.tab_prov = ttk.Frame(sub)
-        sub.add(self.tab_kardex, text="  📘 Kardex Promedio Ponderado  ")
-        sub.add(self.tab_libro, text="  📦 Inventario Consolidado & Libro Compras  ")
-        sub.add(self.tab_prov, text="  🏪 Compras por Proveedor  ")
+        self.tab_kardex = ttk.Frame(self.sub_nb)
+        self.tab_libro = ttk.Frame(self.sub_nb)
+        self.tab_prov = ttk.Frame(self.sub_nb)
+        for fr, ttl in zip((self.tab_kardex, self.tab_libro, self.tab_prov), tr(lang, "k_subtabs")):
+            self.sub_nb.add(fr, text=f"  {ttl}  ")
 
         # Tab 1: Kardex Detail
         k_top = ttk.Frame(self.tab_kardex, style="Panel.TFrame", padding=(10, 6))
@@ -285,6 +290,13 @@ class KardexComprasTab(ttk.Frame):
         self.on_data_changed()
         self.on_status(f"Costos unitarios sincronizados desde Kardex CPP para {cnt} insumos.")
 
+    def apply_language(self, lang: str) -> None:
+        self.btn_k_sync.configure(text=tr(lang, "k_btn_sync"))
+        self.btn_k_reg.configure(text=tr(lang, "k_btn_reg"))
+        for idx, ttl in enumerate(tr(lang, "k_subtabs")):
+            self.sub_nb.tab(idx, text=f"  {ttl}  ")
+        self.refresh()
+
     def refresh(self) -> None:
         sups = self.repo.list_supplies()
         names = [s["name"] for s in sups]
@@ -300,14 +312,16 @@ class KardexComprasTab(ttk.Frame):
         self.cb_prov["values"] = prov_names
 
         # KPI Cards
+        lang = self.get_lang()
         for w in self.kpi_row.winfo_children():
             w.destroy()
+        k_t = tr(lang, "k_kpis")
         kpis = [
-            ("VALOR INVENTARIO (CPP)", _fmt(self._ksum["total_inventory_value"], 0), f"Insumos con Kardex: {len(self._ksum['summary_rows'])}", OK),
-            ("COMPRAS ACUMULADAS", _fmt(self._ksum["total_purchases_val"], 0), f"Contado: {_fmt(self._ksum['total_purchases_cash'], 0)}", ACCENT),
-            ("FLETES ACUMULADOS", _fmt(self._ksum["total_fletes"], 0), f"Credito: {_fmt(self._ksum['total_purchases_credit'], 0)}", WARN),
-            ("COSTO CONSUMIDO (COGS)", _fmt(self._ksum["total_cogs_kardex"], 0), "Salidas valoradas al CPP", CYAN),
-            ("PROVEEDORES ACTIVOS", f"{len(self._ksum['suppliers'])}", f"Top: {self._ksum['suppliers'][0]['proveedor']}" if self._ksum["suppliers"] else "-", ACCENT),
+            (k_t[0], _fmt(self._ksum["total_inventory_value"], 0), f"Items: {len(self._ksum['summary_rows'])}", OK),
+            (k_t[1], _fmt(self._ksum["total_purchases_val"], 0), f"Cash: {_fmt(self._ksum['total_purchases_cash'], 0)}", ACCENT),
+            (k_t[2], _fmt(self._ksum["total_fletes"], 0), f"Credit: {_fmt(self._ksum['total_purchases_credit'], 0)}", WARN),
+            (k_t[3], _fmt(self._ksum["total_cogs_kardex"], 0), "CPP / WAVG", CYAN),
+            (k_t[4], f"{len(self._ksum['suppliers'])}", f"Top: {self._ksum['suppliers'][0]['proveedor']}" if self._ksum["suppliers"] else "-", ACCENT),
         ]
         for idx, (lbl, val, sub, col) in enumerate(kpis):
             c = tk.Frame(self.kpi_row, bg=CARD, highlightbackground=BORDER, highlightthickness=1)
@@ -387,7 +401,7 @@ class KardexComprasTab(ttk.Frame):
         if top_prov:
             ax.barh([x["proveedor"] for x in top_prov], [x["importe"] for x in top_prov], color=ACCENT, height=0.6)
             ax.invert_yaxis()
-        ax.set_title("TOP PROVEEDORES POR COMPRAS ($)", color=TEXT, fontsize=10, fontweight="bold")
+        ax.set_title(tr(lang, "k_ch_prov"), color=TEXT, fontsize=10, fontweight="bold")
         canvas = FigureCanvasTkAgg(fig, master=self.prov_chart_frame)
         canvas.draw()
         canvas.get_tk_widget().pack(fill="both", expand=True)

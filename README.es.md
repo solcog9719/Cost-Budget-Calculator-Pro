@@ -1,8 +1,8 @@
 # Calculadora de Costos y Presupuestos Pro — Contabilidad, Kardex & CVU
 
-🌐 **Idioma / Language:** [English](README.md) | **Español**
+🌐 **Idioma:** [English](README.md) | **Español** | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | [日本語](README.ja.md) | [简体中文](README.zh.md)
 
-**Aplicación nativa de escritorio en Python (`Tkinter + Pillow + Matplotlib`)** con base de datos **SQLite**, que migra y potencia sistemas de costeo y presupuestos en Excel (`BARRILAZO.xlsm` / `BARRIL_V2`) hacia una suite integral de **Costeo de Productos (con Fotos y Logo del Negocio)**, **Libro de Compras + Kardex Promedio Ponderado**, **Escenarios de Costos y Cantidades**, **Modelo Costo–Volumen–Utilidad (CVU)**, **Sistema Contable (POS + Egresos + Libro Diario)** y **3 Estados Financieros con Dashboard KPI**.
+**Aplicación nativa de escritorio en Python (`Tkinter + Pillow + Matplotlib`)** con base de datos **SQLite** y **selector en vivo de 8 idiomas (`engine/i18n.py`)**, que migra y potencia sistemas de costeo y presupuestos en Excel (`BARRILAZO.xlsm` / `BARRIL_V2`) hacia una suite integral de **Costeo de Productos (con Fotos y Logo del Negocio)**, **Libro de Compras + Kardex Promedio Ponderado**, **Escenarios de Costos y Cantidades**, **Modelo Costo–Volumen–Utilidad (CVU)**, **Sistema Contable (POS + Egresos + Libro Diario)** y **3 Estados Financieros con Dashboard KPI**.
 
 ---
 

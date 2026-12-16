@@ -21,7 +21,8 @@ htmlcov/
 .mypy_cache/
 .ruff_cache/
 
-# Local SQLite database, uploaded media & Excel binaries/exports
+# Local SQLite database, uploaded media, UI prefs & Excel binaries/exports
+.ccp_ui_prefs.json
 data/costeo_barril.db
 data/media/
 *.xlsm

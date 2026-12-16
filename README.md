@@ -1,8 +1,8 @@
 # Cost & Budget Calculator Pro — Accounting, Kardex & CVU Suite
 
-🌐 **Language / Idioma:** **English** | [Español](README.es.md)
+🌐 **Language:** **English** | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | [日本語](README.ja.md) | [简体中文](README.zh.md)
 
-**Native Python desktop application (`Tkinter + Pillow + Matplotlib`)** backed by **SQLite**, migrating and expanding Excel-based restaurant & production costing systems (`BARRILAZO.xlsm` / `BARRIL_V2`) into a full **Product Costing (with Photos & Business Logo)**, **Weighted Average Kardex**, **Cost/Quantity Scenarios**, **CVU Break-Even**, **POS Accounting**, and **3 Financial Statements + KPI Dashboard** suite.
+**Native Python desktop application (`Tkinter + Pillow + Matplotlib`)** backed by **SQLite**, with a **live 8-language switcher (`engine/i18n.py`)**, migrating and expanding Excel-based restaurant & production costing systems (`BARRILAZO.xlsm` / `BARRIL_V2`) into a full **Product Costing (with Photos & Business Logo)**, **Weighted Average Kardex**, **Cost/Quantity Scenarios**, **CVU Break-Even**, **POS Accounting**, and **3 Financial Statements + KPI Dashboard** suite.
 
 ---
 
@@ -101,12 +101,19 @@ pip install -r requirements.txt
 ├── requirements.txt                     # Python dependencies (Pillow, Matplotlib, OpenPyXL, Pandas, Pytest)
 ├── README.md                            # English repository documentation
 ├── README.es.md                         # Spanish repository documentation
+├── README.pt.md                         # Portuguese repository documentation
+├── README.fr.md                         # French repository documentation
+├── README.de.md                         # German repository documentation
+├── README.it.md                         # Italian repository documentation
+├── README.ja.md                         # Japanese repository documentation
+├── README.zh.md                         # Simplified Chinese repository documentation
 ├── LICENSE                              # MIT License
 ├── .gitignore                           # Excludes .venv, SQLite runtime DB, uploaded media & .xlsm/.xlsx
 ├── data/
 │   └── seed_barrilazo.json              # Initial operational dataset (14 products, 24 supplies, 78 purchases, 102 sales)
 ├── engine/
 │   ├── __init__.py
+│   ├── i18n.py                          # Live 8-language dictionary & persisted UI language preference
 │   ├── costing.py                       # BOM costing, MOD factor, workdays & fixed-cost proration
 │   ├── kardex.py                        # Weighted Average (CPP) Kardex & supplier summaries
 │   ├── scenarios_cvu.py                 # Ingredient sensitivity & CVU modeling
@@ -118,7 +125,7 @@ pip install -r requirements.txt
 │   ├── CONTABILIDAD_Y_ESTADOS.md        # Accounting identities, journal & 3 Financial Statements
 │   └── GUIA_USUARIO.md                  # Step-by-step user manual
 └── tests/
-    └── test_costing.py                  # Automated unit & integration tests (7 passing cases)
+    └── test_costing.py                  # Automated unit & integration tests (8 passing cases)
 ```
 
 ---

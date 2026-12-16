@@ -30,6 +30,7 @@ from engine.costing import (
     calc_supply_unit_prices,
     calc_workdays_summary,
 )
+from engine.i18n import UI_LANGUAGES, load_ui_lang_pref, save_ui_lang_pref, tr
 from engine.storage import CostingRepository
 from ui_contable_estados import EstadosFinancierosTab, SistemaContableTab
 from ui_escenarios_cvu import EscenariosCvuTab
@@ -53,7 +54,7 @@ CYAN = "#38BDF8"
 BORDER = "#334155"
 SECTION_BG = "#1E3A5F"
 
-matplotlib.rcParams["font.sans-serif"] = ["Segoe UI", "DejaVu Sans"]
+matplotlib.rcParams["font.sans-serif"] = ["Microsoft YaHei", "Yu Gothic", "Segoe UI", "DejaVu Sans"]
 matplotlib.rcParams["axes.unicode_minus"] = False
 
 IMAGE_FILETYPES = [("Imagenes", "*.png *.jpg *.jpeg *.webp *.bmp"), ("Todos", "*.*")]
@@ -122,13 +123,14 @@ class CostosApp(tk.Tk):
         super().__init__()
         self.repo = CostingRepository(BASE_DIR)
         self.cfg = self.repo.get_config()
+        self.ui_lang_name_var = tk.StringVar(value=load_ui_lang_pref(BASE_DIR))
 
-        self.title("Calculadora de Costos y Presupuestos Pro")
+        self.title(tr(self._lang(), "win_title"))
         self.geometry("1460x900")
         self.minsize(1240, 760)
         self.configure(bg=BG)
 
-        self.status_var = tk.StringVar(value="Listo. Base de datos SQLite e imagenes listas.")
+        self.status_var = tk.StringVar(value="SQLite / Ready")
         self.biz_name_var = tk.StringVar(value=self.cfg["business_name"])
         self.pricing_mode_var = tk.StringVar(value=self._mode_label(self.cfg["pricing_mode"]))
         self.workdays_mode_var = tk.StringVar(value=self.cfg["workdays_mode"])
@@ -160,13 +162,16 @@ class CostosApp(tk.Tk):
             self._load_product_into_editor(prods[0]["id"])
         self.refresh_all()
 
-    @staticmethod
-    def _mode_label(mode: str) -> str:
-        return "Margen sobre Venta (%)" if mode == "margin" else "Markup sobre Costo (%)"
+    def _lang(self) -> str:
+        return UI_LANGUAGES.get(self.ui_lang_name_var.get(), "es")
+
+    def _mode_label(self, mode: str) -> str:
+        modes = tr(self._lang(), "price_modes")
+        return modes[0] if mode == "margin" else modes[1]
 
     @staticmethod
     def _mode_code(label: str) -> str:
-        return "markup" if "Markup" in label else "margin"
+        return "markup" if "Markup" in label or "coste" in label or "custo" in label or "coût" in label or "Aufschlag" in label or "ricarico" in label or "原価" in label or "加价" in label else "margin"
 
     def _setup_styles(self) -> None:
         st = ttk.Style(self)
@@ -234,36 +239,52 @@ class CostosApp(tk.Tk):
             anchor="w",
         )
         self.lbl_biz_title.pack(anchor="w")
-        tk.Label(
+        self.lbl_app_sub = tk.Label(
             title_col,
-            text="Calculadora de Costos, Recetas con Foto, MOD, CIF y Presupuesto de Ventas",
+            text=tr(self._lang(), "app_sub"),
             bg=PANEL,
             fg=MUTED,
             font=("Segoe UI", 9),
             anchor="w",
-        ).pack(anchor="w")
+        )
+        self.lbl_app_sub.pack(anchor="w")
 
         # Right: Controls
         right = tk.Frame(hdr, bg=PANEL)
         right.pack(side="right")
 
-        ttk.Button(right, text="🏢 Subir Logo", style="Accent.TButton", command=self._upload_logo).pack(side="left", padx=3)
-        ttk.Button(right, text="✏️ Nombre", style="Ghost.TButton", command=self._edit_business_name).pack(side="left", padx=3)
+        lang = self._lang()
+        self.btn_logo = ttk.Button(right, text=tr(lang, "btn_logo"), style="Accent.TButton", command=self._upload_logo)
+        self.btn_logo.pack(side="left", padx=3)
+        self.btn_name = ttk.Button(right, text=tr(lang, "btn_name"), style="Ghost.TButton", command=self._edit_business_name)
+        self.btn_name.pack(side="left", padx=3)
 
-        tk.Label(right, text="Precio:", bg=PANEL, fg=MUTED, font=("Segoe UI", 9, "bold")).pack(side="left", padx=(10, 4))
-        cb_mode = ttk.Combobox(
+        self.lbl_lang = tk.Label(right, text=tr(lang, "lbl_lang"), bg=PANEL, fg=MUTED, font=("Segoe UI", 9, "bold"))
+        self.lbl_lang.pack(side="left", padx=(8, 4))
+        self.cb_lang = ttk.Combobox(
+            right,
+            textvariable=self.ui_lang_name_var,
+            values=list(UI_LANGUAGES.keys()),
+            state="readonly",
+            width=12,
+        )
+        self.cb_lang.pack(side="left", padx=(0, 6))
+        self.cb_lang.bind("<<ComboboxSelected>>", lambda _e: self._on_language_changed())
+
+        self.lbl_price_mode = tk.Label(right, text=tr(lang, "lbl_price_mode"), bg=PANEL, fg=MUTED, font=("Segoe UI", 9, "bold"))
+        self.lbl_price_mode.pack(side="left", padx=(6, 4))
+        self.cb_mode = ttk.Combobox(
             right,
             textvariable=self.pricing_mode_var,
-            values=["Margen sobre Venta (%)", "Markup sobre Costo (%)"],
+            values=tr(lang, "price_modes"),
             state="readonly",
             width=23,
         )
-        cb_mode.pack(side="left", padx=(0, 8))
-        cb_mode.bind("<<ComboboxSelected>>", lambda _e: self._on_pricing_mode_changed())
+        self.cb_mode.pack(side="left", padx=(0, 8))
+        self.cb_mode.bind("<<ComboboxSelected>>", lambda _e: self._on_pricing_mode_changed())
 
-        ttk.Button(right, text="📥 Exportar Excel (.xlsx)", style="Success.TButton", command=self._export_excel).pack(
-            side="left", padx=3
-        )
+        self.btn_export = ttk.Button(right, text=tr(lang, "btn_export"), style="Success.TButton", command=self._export_excel)
+        self.btn_export.pack(side="left", padx=3)
 
         tk.Frame(self, bg=BORDER, height=1).pack(fill="x")
         self._refresh_logo_widget()
@@ -272,7 +293,8 @@ class CostosApp(tk.Tk):
         tk.Frame(self, bg=BORDER, height=1).pack(fill="x")
         ft = tk.Frame(self, bg=PANEL, padx=12, pady=5)
         ft.pack(fill="x")
-        tk.Label(ft, text="Datos guardados automaticamente en SQLite local (data/costeo_barril.db)", bg=PANEL, fg=MUTED, font=("Segoe UI", 8)).pack(side="left")
+        self.lbl_footer = tk.Label(ft, text=tr(self._lang(), "footer_note"), bg=PANEL, fg=MUTED, font=("Segoe UI", 8))
+        self.lbl_footer.pack(side="left")
         tk.Label(ft, textvariable=self.status_var, bg=PANEL, fg=CYAN, font=("Segoe UI", 8, "bold")).pack(side="right")
 
     def _build_notebook(self) -> None:
@@ -290,30 +312,40 @@ class CostosApp(tk.Tk):
             repo=self.repo,
             on_data_changed=self.refresh_all,
             on_status=lambda m: self.status_var.set(m),
+            get_lang=self._lang,
         )
         self.tab_escenarios = EscenariosCvuTab(
             self.nb,
             repo=self.repo,
             on_status=lambda m: self.status_var.set(m),
+            get_lang=self._lang,
         )
         self.tab_contable = SistemaContableTab(
             self.nb,
             repo=self.repo,
             on_data_changed=self.refresh_all,
             on_status=lambda m: self.status_var.set(m),
+            get_lang=self._lang,
         )
-        self.tab_estados = EstadosFinancierosTab(self.nb, repo=self.repo)
+        self.tab_estados = EstadosFinancierosTab(self.nb, repo=self.repo, get_lang=self._lang)
 
-        self.nb.add(self.tab_dash, text="  📊 Dashboard  ")
-        self.nb.add(self.tab_costeo, text="  🥩 Costeo (+ Foto)  ")
-        self.nb.add(self.tab_catalog, text="  📸 Catálogo  ")
-        self.nb.add(self.tab_supplies, text="  📦 Insumos  ")
-        self.nb.add(self.tab_labor, text="  👷 MOD  ")
-        self.nb.add(self.tab_fixed, text="  🏢 Costos Fijos  ")
-        self.nb.add(self.tab_kardex, text="  📚 Compras & Kardex CPP  ")
-        self.nb.add(self.tab_escenarios, text="  🎯 Escenarios & CVU  ")
-        self.nb.add(self.tab_contable, text="  📒 Contabilidad (POS)  ")
-        self.nb.add(self.tab_estados, text="  📈 3 Estados Fin. & KPIs  ")
+        tab_names = tr(self._lang(), "tabs")
+        for frame, t_txt in zip(
+            [
+                self.tab_dash,
+                self.tab_costeo,
+                self.tab_catalog,
+                self.tab_supplies,
+                self.tab_labor,
+                self.tab_fixed,
+                self.tab_kardex,
+                self.tab_escenarios,
+                self.tab_contable,
+                self.tab_estados,
+            ],
+            tab_names,
+        ):
+            self.nb.add(frame, text=t_txt)
 
         self._build_costeo_tab()
         self._build_supplies_tab()
@@ -330,7 +362,7 @@ class CostosApp(tk.Tk):
             self.lbl_logo.configure(image=img, text="")
         else:
             self._logo_tk = None
-            self.lbl_logo.configure(image="", text="SIN\nLOGO")
+            self.lbl_logo.configure(image="", text=tr(self._lang(), "no_logo"))
 
     def _upload_logo(self) -> None:
         path = filedialog.askopenfilename(title="Seleccionar logo del negocio", filetypes=IMAGE_FILETYPES, parent=self)
@@ -356,11 +388,83 @@ class CostosApp(tk.Tk):
             self.status_var.set("Nombre del negocio actualizado.")
 
     def _on_pricing_mode_changed(self) -> None:
-        code = self._mode_code(self.pricing_mode_var.get())
+        code = "markup" if self.cb_mode.current() == 1 else "margin"
         self.repo.update_config(pricing_mode=code)
         self.cfg = self.repo.get_config()
         self.refresh_all()
-        self.status_var.set(f"Modo de calculo cambiado a: {self.pricing_mode_var.get()}")
+        self.status_var.set(f"{self.pricing_mode_var.get()}")
+
+    def _on_language_changed(self) -> None:
+        lang_name = self.ui_lang_name_var.get()
+        save_ui_lang_pref(BASE_DIR, lang_name)
+        lang = self._lang()
+        self.title(tr(lang, "win_title"))
+        self.lbl_app_sub.configure(text=tr(lang, "app_sub"))
+        self.btn_logo.configure(text=tr(lang, "btn_logo"))
+        self.btn_name.configure(text=tr(lang, "btn_name"))
+        self.lbl_lang.configure(text=tr(lang, "lbl_lang"))
+        self.lbl_price_mode.configure(text=tr(lang, "lbl_price_mode"))
+        self.cb_mode.configure(values=tr(lang, "price_modes"))
+        self.pricing_mode_var.set(self._mode_label(self.cfg["pricing_mode"]))
+        self.btn_export.configure(text=tr(lang, "btn_export"))
+        self.lbl_footer.configure(text=tr(lang, "footer_note"))
+        self._refresh_logo_widget()
+
+        for i, t_txt in enumerate(tr(lang, "tabs")):
+            self.nb.tab(i, text=t_txt)
+
+        # Tab 2 Costeo static labels
+        self.lbl_c_hdr_card.configure(text=tr(lang, "c_hdr_card"))
+        self.btn_c_photo.configure(text=tr(lang, "c_btn_photo"))
+        self.btn_c_del_photo.configure(text=tr(lang, "c_btn_del_photo"))
+        self.lbl_c_name.configure(text=tr(lang, "c_lbl_name"))
+        self.lbl_c_cat.configure(text=tr(lang, "c_lbl_cat"))
+        self.lbl_c_margin.configure(text=tr(lang, "c_lbl_margin"))
+        self.lbl_c_qty.configure(text=tr(lang, "c_lbl_qty"))
+        self.lbl_c_pv.configure(text=tr(lang, "c_lbl_pv"))
+        self.lbl_c_det.configure(text=tr(lang, "c_lbl_det"))
+        self.btn_c_save.configure(text=tr(lang, "c_btn_save"))
+        self.btn_c_clear.configure(text=tr(lang, "c_btn_clear"))
+        self.lbl_c_hdr_rec.configure(text=tr(lang, "c_hdr_rec"))
+        self.lbl_c_elem.configure(text=tr(lang, "c_lbl_elem"))
+        self.lbl_c_res.configure(text=tr(lang, "c_lbl_res"))
+        self.lbl_c_rqty.configure(text=tr(lang, "c_lbl_rqty"))
+        self.lbl_c_dept.configure(text=tr(lang, "c_lbl_dept"))
+        self.btn_c_add_rec.configure(text=tr(lang, "c_btn_add_rec"))
+        self.btn_c_edit_qty.configure(text=tr(lang, "c_btn_edit_qty"))
+        self.btn_c_rm_line.configure(text=tr(lang, "c_btn_rm_line"))
+        self._refresh_editor_photo()
+
+        # Tab 4 Supplies static labels
+        self.lbl_sup_hdr.configure(text=tr(lang, "sup_hdr"))
+        for rb, txt in zip(self.rb_sup_filters, tr(lang, "sup_filters")):
+            rb.configure(text=txt)
+        self.btn_sup_save.configure(text=tr(lang, "sup_btn_save"))
+        self.btn_sup_clear.configure(text=tr(lang, "sup_btn_clear"))
+        self.btn_sup_edit.configure(text=tr(lang, "sup_btn_edit"))
+        self.btn_sup_del.configure(text=tr(lang, "sup_btn_del"))
+
+        # Tab 5 Labor static labels
+        self.lbl_lab_hdr.configure(text=tr(lang, "lab_hdr"))
+        self.btn_lab_save.configure(text=tr(lang, "lab_btn_save"))
+        self.btn_lab_edit.configure(text=tr(lang, "lab_btn_edit"))
+        self.btn_lab_del.configure(text=tr(lang, "lab_btn_del"))
+
+        # Tab 6 Fixed static labels
+        self.btn_fc_save.configure(text=tr(lang, "fc_btn_save"))
+        self.btn_fc_edit.configure(text=tr(lang, "fc_btn_edit"))
+        self.btn_fc_del.configure(text=tr(lang, "fc_btn_del"))
+        self.lbl_fc_dist_hdr.configure(text=tr(lang, "fc_dist_hdr"))
+        self.lbl_fc_cif_hdr.configure(text=tr(lang, "fc_cif_hdr"))
+
+        # Subtabs 7-10
+        self.tab_kardex.apply_language(lang)
+        self.tab_escenarios.apply_language(lang)
+        self.tab_contable.apply_language(lang)
+        self.tab_estados.apply_language(lang)
+
+        self.refresh_all()
+        self.status_var.set(f"{lang_name}")
 
     def _export_excel(self) -> None:
         path = filedialog.asksaveasfilename(
@@ -425,16 +529,17 @@ class CostosApp(tk.Tk):
         for i in range(5):
             row.columnconfigure(i, weight=1, uniform="dkpi")
 
+        lang = self._lang()
         be_txt = fmt_money(budget["breakeven_revenue"], 0) if budget["breakeven_revenue"] else "N/D"
         kpis = [
-            ("PRODUCTOS COSTEADOS", f"{len(prods)}", f"Insumos en catalogo: {sup_cnt}", ACCENT),
-            ("MARGEN REAL PROMEDIO", fmt_pct(avg_margin), f"Modo: {self.cfg['pricing_mode'].upper()}", OK if avg_margin >= 0.25 else WARN),
-            ("COSTOS FIJOS / MES", fmt_money(fc_sum["total_mensual"], 0), f"Punto Eq.: {be_txt}/mes", WARN),
-            ("HORA MOD (CON FACTOR)", fmt_money(avg_mod_hr, 0), f"Factor: {roles[0]['factor_prestacional']:.4f}" if roles else "Sin cargos", CYAN),
+            (tr(lang, "d_kpi_prods"), f"{len(prods)}", f"Insumos / Catalog: {sup_cnt}", ACCENT),
+            (tr(lang, "d_kpi_margin"), fmt_pct(avg_margin), f"{self.cfg['pricing_mode'].upper()}", OK if avg_margin >= 0.25 else WARN),
+            (tr(lang, "d_kpi_fixed"), fmt_money(fc_sum["total_mensual"], 0), f"BE: {be_txt}/m", WARN),
+            (tr(lang, "d_kpi_mod"), fmt_money(avg_mod_hr, 0), f"Factor: {roles[0]['factor_prestacional']:.4f}" if roles else "N/A", CYAN),
             (
-                "UTILIDAD OP. MENSUAL",
+                tr(lang, "d_kpi_profit"),
                 fmt_money(budget["net_operating_profit"], 0),
-                f"Ventas meta: {fmt_money(budget['total_revenue'], 0)}",
+                f"Target: {fmt_money(budget['total_revenue'], 0)}",
                 OK if budget["net_operating_profit"] >= 0 else ERR,
             ),
         ]
@@ -454,20 +559,20 @@ class CostosApp(tk.Tk):
 
         # 1. Precio vs CPT
         ax1 = fig.add_subplot(2, 2, 1)
-        style_mpl_ax(ax1, "PRECIO DE VENTA vs COSTO DE PRODUCCION (CPT)")
+        style_mpl_ax(ax1, tr(lang, "d_ch_pv_cpt"))
         if prods:
             names = [p["name"][:18] for p in prods[:8]]
             x = np.arange(len(names))
             w = 0.34
-            ax1.bar(x - w / 2, [p["precio_venta"] for p in prods[:8]], width=w, color=OK, label="Precio Venta")
-            ax1.bar(x + w / 2, [p["cpt"] for p in prods[:8]], width=w, color=ACCENT, label="Costo (CPT)")
+            ax1.bar(x - w / 2, [p["precio_venta"] for p in prods[:8]], width=w, color=OK, label="PV")
+            ax1.bar(x + w / 2, [p["cpt"] for p in prods[:8]], width=w, color=ACCENT, label="CPT")
             ax1.set_xticks(x)
             ax1.set_xticklabels(names, rotation=15, ha="right", fontsize=7.5)
             ax1.legend(facecolor=CARD, edgecolor=BORDER, labelcolor=TEXT, fontsize=8)
 
         # 2. Distribucion promedio del costo de produccion
         ax2 = fig.add_subplot(2, 2, 2)
-        style_mpl_ax(ax2, "DISTRIBUCION DEL COSTO DE PRODUCCION (PORTAFOLIO)")
+        style_mpl_ax(ax2, tr(lang, "d_ch_dist"))
         if prods:
             comp_sums = {c: sum(p["totales"][c] for p in prods) for c in ELEMENT_CODES}
             nz = [(k, v) for k, v in comp_sums.items() if v > 0]
@@ -483,7 +588,7 @@ class CostosApp(tk.Tk):
 
         # 3. Distribucion Costos Fijos
         ax3 = fig.add_subplot(2, 2, 3)
-        style_mpl_ax(ax3, "DISTRIBUCION DE COSTOS FIJOS MENSUALES")
+        style_mpl_ax(ax3, tr(lang, "d_ch_fc"))
         bd = fc_sum["breakdown"]
         if bd:
             ax3.barh([b["tipo"].title() for b in bd], [b["importe_mensual"] for b in bd], color=WARN, height=0.55)
@@ -491,7 +596,7 @@ class CostosApp(tk.Tk):
 
         # 4. Utilidad unitaria y Margen Real
         ax4 = fig.add_subplot(2, 2, 4)
-        style_mpl_ax(ax4, "UTILIDAD UNITARIA ($) POR PRODUCTO")
+        style_mpl_ax(ax4, tr(lang, "d_ch_prof"))
         if prods:
             sorted_p = sorted(prods[:8], key=lambda item: item["utilidad_unitaria"], reverse=True)
             bars = ax4.bar([p["name"][:18] for p in sorted_p], [p["utilidad_unitaria"] for p in sorted_p], color=CYAN, width=0.5)
@@ -524,14 +629,16 @@ class CostosApp(tk.Tk):
         paned.add(right_card, minsize=560)
 
         # ---- Left: Photo + Metadata + Cost Summary
-        tk.Label(left_card, text="📸 FICHA DEL PRODUCTO & FOTO", bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold")).pack(anchor="w")
+        lang = self._lang()
+        self.lbl_c_hdr_card = tk.Label(left_card, text=tr(lang, "c_hdr_card"), bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold"))
+        self.lbl_c_hdr_card.pack(anchor="w")
 
         photo_wrap = tk.Frame(left_card, bg=BG, highlightbackground=ACCENT, highlightthickness=1, height=168)
         photo_wrap.pack(fill="x", pady=(6, 4))
         photo_wrap.pack_propagate(False)
         self.lbl_editor_photo = tk.Label(
             photo_wrap,
-            text="Sin foto subida\nHaz clic en 'Subir Foto'",
+            text=tr(lang, "c_no_photo"),
             bg=BG,
             fg=MUTED,
             font=("Segoe UI", 9),
@@ -540,10 +647,10 @@ class CostosApp(tk.Tk):
 
         pbtns = tk.Frame(left_card, bg=CARD)
         pbtns.pack(fill="x", pady=(0, 8))
-        ttk.Button(pbtns, text="📷 Subir / Cambiar Foto", style="Accent.TButton", command=self._upload_editor_photo).pack(
-            side="left", fill="x", expand=True, padx=(0, 4)
-        )
-        ttk.Button(pbtns, text="🗑️ Quitar Foto", style="Ghost.TButton", command=self._clear_editor_photo).pack(side="left")
+        self.btn_c_photo = ttk.Button(pbtns, text=tr(lang, "c_btn_photo"), style="Accent.TButton", command=self._upload_editor_photo)
+        self.btn_c_photo.pack(side="left", fill="x", expand=True, padx=(0, 4))
+        self.btn_c_del_photo = ttk.Button(pbtns, text=tr(lang, "c_btn_del_photo"), style="Ghost.TButton", command=self._clear_editor_photo)
+        self.btn_c_del_photo.pack(side="left")
 
         form = tk.Frame(left_card, bg=CARD)
         form.pack(fill="x")
@@ -554,34 +661,40 @@ class CostosApp(tk.Tk):
         self.var_p_margin = tk.StringVar(value="40")
         self.var_p_qty = tk.StringVar(value="100")
 
-        tk.Label(form, text="Nombre del producto:", bg=CARD, fg=TEXT, font=("Segoe UI", 9)).grid(row=0, column=0, sticky="w", pady=3, padx=(0, 8))
+        self.lbl_c_name = tk.Label(form, text=tr(lang, "c_lbl_name"), bg=CARD, fg=TEXT, font=("Segoe UI", 9))
+        self.lbl_c_name.grid(row=0, column=0, sticky="w", pady=3, padx=(0, 8))
         ttk.Entry(form, textvariable=self.var_p_name).grid(row=0, column=1, sticky="ew", pady=3)
 
-        tk.Label(form, text="Tipo / Categoria:", bg=CARD, fg=TEXT, font=("Segoe UI", 9)).grid(row=1, column=0, sticky="w", pady=3, padx=(0, 8))
+        self.lbl_c_cat = tk.Label(form, text=tr(lang, "c_lbl_cat"), bg=CARD, fg=TEXT, font=("Segoe UI", 9))
+        self.lbl_c_cat.grid(row=1, column=0, sticky="w", pady=3, padx=(0, 8))
         ttk.Combobox(form, textvariable=self.var_p_cat, values=PRODUCT_CATEGORIES, state="readonly").grid(row=1, column=1, sticky="ew", pady=3)
 
-        tk.Label(form, text="Margen / Markup (%):", bg=CARD, fg=TEXT, font=("Segoe UI", 9)).grid(row=2, column=0, sticky="w", pady=3, padx=(0, 8))
+        self.lbl_c_margin = tk.Label(form, text=tr(lang, "c_lbl_margin"), bg=CARD, fg=TEXT, font=("Segoe UI", 9))
+        self.lbl_c_margin.grid(row=2, column=0, sticky="w", pady=3, padx=(0, 8))
         m_ent = ttk.Entry(form, textvariable=self.var_p_margin)
         m_ent.grid(row=2, column=1, sticky="ew", pady=3)
         m_ent.bind("<KeyRelease>", lambda _e: self._recalc_editor_summary())
 
-        tk.Label(form, text="Meta venta mensual (U):", bg=CARD, fg=TEXT, font=("Segoe UI", 9)).grid(row=3, column=0, sticky="w", pady=3, padx=(0, 8))
+        self.lbl_c_qty = tk.Label(form, text=tr(lang, "c_lbl_qty"), bg=CARD, fg=TEXT, font=("Segoe UI", 9))
+        self.lbl_c_qty.grid(row=3, column=0, sticky="w", pady=3, padx=(0, 8))
         ttk.Entry(form, textvariable=self.var_p_qty).grid(row=3, column=1, sticky="ew", pady=3)
 
         # Price Banner
         banner = tk.Frame(left_card, bg=SECTION_BG, highlightbackground=ACCENT, highlightthickness=1, padx=10, pady=8)
         banner.pack(fill="x", pady=(10, 6))
         self.var_ed_price = tk.StringVar(value="$ 0.00")
-        self.var_ed_cpt = tk.StringVar(value="Costo Total (CPT): $ 0.00")
-        self.var_ed_profit = tk.StringVar(value="Utilidad: $ 0.00 (0.00%)")
+        self.var_ed_cpt = tk.StringVar(value="CPT: $ 0.00")
+        self.var_ed_profit = tk.StringVar(value="$ 0.00 (0.00%)")
 
-        tk.Label(banner, text="PRECIO DE VENTA SUGERIDO", bg=SECTION_BG, fg=CYAN, font=("Segoe UI", 8, "bold")).pack(anchor="w")
+        self.lbl_c_pv = tk.Label(banner, text=tr(lang, "c_lbl_pv"), bg=SECTION_BG, fg=CYAN, font=("Segoe UI", 8, "bold"))
+        self.lbl_c_pv.pack(anchor="w")
         tk.Label(banner, textvariable=self.var_ed_price, bg=SECTION_BG, fg=OK, font=("Segoe UI", 18, "bold")).pack(anchor="w")
         tk.Label(banner, textvariable=self.var_ed_cpt, bg=SECTION_BG, fg=TEXT, font=("Segoe UI", 9, "bold")).pack(anchor="w")
         tk.Label(banner, textvariable=self.var_ed_profit, bg=SECTION_BG, fg=WARN, font=("Segoe UI", 9)).pack(anchor="w")
 
         # 5-element breakdown tree
-        tk.Label(left_card, text="COSTO UNITARIO DETALLADO", bg=CARD, fg=MUTED, font=("Segoe UI", 8, "bold")).pack(anchor="w", pady=(4, 2))
+        self.lbl_c_det = tk.Label(left_card, text=tr(lang, "c_lbl_det"), bg=CARD, fg=MUTED, font=("Segoe UI", 8, "bold"))
+        self.lbl_c_det.pack(anchor="w", pady=(4, 2))
         self.tree_breakdown = ttk.Treeview(left_card, columns=["elem", "pct", "val"], show="headings", height=5)
         for cid, txt, w, anc in [("elem", "Elemento", 150, "w"), ("pct", "%", 65, "e"), ("val", "Costo ($)", 110, "e")]:
             self.tree_breakdown.heading(cid, text=txt, anchor=anc)
@@ -590,13 +703,14 @@ class CostosApp(tk.Tk):
 
         act_row = tk.Frame(left_card, bg=CARD)
         act_row.pack(fill="x")
-        ttk.Button(act_row, text="💾 Guardar Producto", style="Success.TButton", command=self._save_editor_product).pack(
-            side="left", fill="x", expand=True, padx=(0, 4)
-        )
-        ttk.Button(act_row, text="🧹 Nuevo / Limpiar", style="Ghost.TButton", command=self._clear_editor_form).pack(side="left")
+        self.btn_c_save = ttk.Button(act_row, text=tr(lang, "c_btn_save"), style="Success.TButton", command=self._save_editor_product)
+        self.btn_c_save.pack(side="left", fill="x", expand=True, padx=(0, 4))
+        self.btn_c_clear = ttk.Button(act_row, text=tr(lang, "c_btn_clear"), style="Ghost.TButton", command=self._clear_editor_form)
+        self.btn_c_clear.pack(side="left")
 
         # ---- Right: Recipe / BOM Builder + Live Pie
-        tk.Label(right_card, text="🧾 ASIGNACION DE COSTOS (RECETA DEL PRODUCTO)", bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold")).pack(anchor="w")
+        self.lbl_c_hdr_rec = tk.Label(right_card, text=tr(lang, "c_hdr_rec"), bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold"))
+        self.lbl_c_hdr_rec.pack(anchor="w")
 
         add_box = tk.Frame(right_card, bg=PANEL, padx=10, pady=8, highlightbackground=BORDER, highlightthickness=1)
         add_box.pack(fill="x", pady=(6, 8))
@@ -609,7 +723,8 @@ class CostosApp(tk.Tk):
 
         r1 = tk.Frame(add_box, bg=PANEL)
         r1.pack(fill="x", pady=(0, 6))
-        tk.Label(r1, text="Elemento:", bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
+        self.lbl_c_elem = tk.Label(r1, text=tr(lang, "c_lbl_elem"), bg=PANEL, fg=TEXT)
+        self.lbl_c_elem.pack(side="left", padx=(0, 4))
         self.cb_add_elem = ttk.Combobox(
             r1,
             textvariable=self.var_add_elem,
@@ -620,21 +735,25 @@ class CostosApp(tk.Tk):
         self.cb_add_elem.pack(side="left", padx=(0, 10))
         self.cb_add_elem.bind("<<ComboboxSelected>>", lambda _e: self._refresh_costeo_selectors())
 
-        tk.Label(r1, text="Insumo / Recurso:", bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
+        self.lbl_c_res = tk.Label(r1, text=tr(lang, "c_lbl_res"), bg=PANEL, fg=TEXT)
+        self.lbl_c_res.pack(side="left", padx=(0, 4))
         self.cb_add_item = ttk.Combobox(r1, textvariable=self.var_add_item, state="readonly", width=30)
         self.cb_add_item.pack(side="left", padx=(0, 10), fill="x", expand=True)
         self.cb_add_item.bind("<<ComboboxSelected>>", lambda _e: self._update_add_item_preview())
 
         r2 = tk.Frame(add_box, bg=PANEL)
         r2.pack(fill="x")
-        tk.Label(r2, text="Cantidad (o mins MOD):", bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
+        self.lbl_c_rqty = tk.Label(r2, text=tr(lang, "c_lbl_rqty"), bg=PANEL, fg=TEXT)
+        self.lbl_c_rqty.pack(side="left", padx=(0, 4))
         ttk.Entry(r2, textvariable=self.var_add_qty, width=10).pack(side="left", padx=(0, 10))
 
-        tk.Label(r2, text="Departamento:", bg=PANEL, fg=TEXT).pack(side="left", padx=(0, 4))
+        self.lbl_c_dept = tk.Label(r2, text=tr(lang, "c_lbl_dept"), bg=PANEL, fg=TEXT)
+        self.lbl_c_dept.pack(side="left", padx=(0, 4))
         self.cb_add_dept = ttk.Combobox(r2, textvariable=self.var_add_dept, width=18)
         self.cb_add_dept.pack(side="left", padx=(0, 10))
 
-        ttk.Button(r2, text="+ Agregar a Receta", style="Accent.TButton", command=self._add_recipe_line).pack(side="right")
+        self.btn_c_add_rec = ttk.Button(r2, text=tr(lang, "c_btn_add_rec"), style="Accent.TButton", command=self._add_recipe_line)
+        self.btn_c_add_rec.pack(side="right")
 
         tk.Label(add_box, textvariable=self.var_add_info, bg=PANEL, fg=CYAN, font=("Segoe UI", 8), anchor="w").pack(fill="x", pady=(5, 0))
 
@@ -657,8 +776,10 @@ class CostosApp(tk.Tk):
 
         rec_btns = tk.Frame(right_card, bg=CARD)
         rec_btns.pack(fill="x", pady=(6, 4))
-        ttk.Button(rec_btns, text="✏️ Editar Cantidad", style="Ghost.TButton", command=self._edit_recipe_line_qty).pack(side="left", padx=(0, 4))
-        ttk.Button(rec_btns, text="🗑️ Quitar Linea", style="Danger.TButton", command=self._remove_recipe_line).pack(side="left")
+        self.btn_c_edit_qty = ttk.Button(rec_btns, text=tr(lang, "c_btn_edit_qty"), style="Ghost.TButton", command=self._edit_recipe_line_qty)
+        self.btn_c_edit_qty.pack(side="left", padx=(0, 4))
+        self.btn_c_rm_line = ttk.Button(rec_btns, text=tr(lang, "c_btn_rm_line"), style="Danger.TButton", command=self._remove_recipe_line)
+        self.btn_c_rm_line.pack(side="left")
 
         # Mini Chart inside right panel
         self.recipe_chart_wrap = ttk.Frame(right_card)
@@ -710,7 +831,7 @@ class CostosApp(tk.Tk):
             self.lbl_editor_photo.configure(image=img, text="")
         else:
             self._editor_photo_tk = None
-            self.lbl_editor_photo.configure(image="", text="Sin foto subida\nHaz clic en 'Subir / Cambiar Foto'")
+            self.lbl_editor_photo.configure(image="", text=tr(self._lang(), "c_no_photo"))
 
     def _upload_editor_photo(self) -> None:
         path = filedialog.askopenfilename(title="Seleccionar foto del producto", filetypes=IMAGE_FILETYPES, parent=self)
@@ -854,7 +975,7 @@ class CostosApp(tk.Tk):
         fig = Figure(figsize=(5.5, 1.9), dpi=90, facecolor=CARD)
         fig.subplots_adjust(left=0.04, right=0.96, top=0.86, bottom=0.12)
         ax = fig.add_subplot(1, 1, 1)
-        style_mpl_ax(ax, "COMPOSICION DEL COSTO DEL PRODUCTO ACTUAL")
+        style_mpl_ax(ax, tr(self._lang(), "c_ch_comp"))
         nz = [(ELEMENT_LABELS[c], res["totales"][c]) for c in ELEMENT_CODES if res["totales"][c] > 0]
         if nz:
             ax.barh([k for k, _ in nz], [v for _, v in nz], color=[ACCENT, CYAN, OK, WARN, ERR][: len(nz)], height=0.55)
@@ -893,10 +1014,11 @@ class CostosApp(tk.Tk):
         prods = self.repo.list_products()
         fc_sum = self.repo.get_fixed_costs_summary()
 
+        lang = self._lang()
         top_bar = ttk.Frame(self.tab_catalog, style="Panel.TFrame", padding=(10, 6))
         top_bar.pack(fill="x")
-        ttk.Label(top_bar, text=f"📸 Catálogo de Productos Costeados ({len(prods)}) & Presupuesto Mensual", style="PanelText.TLabel").pack(side="left")
-        ttk.Button(top_bar, text="+ Nuevo Producto", style="Success.TButton", command=lambda: (self._clear_editor_form(), self.nb.select(1))).pack(side="right")
+        ttk.Label(top_bar, text=f"📸 ({len(prods)})", style="PanelText.TLabel").pack(side="left")
+        ttk.Button(top_bar, text=tr(lang, "cat_btn_new"), style="Success.TButton", command=lambda: (self._clear_editor_form(), self.nb.select(1))).pack(side="right")
 
         # Gallery Scrollable Cards
         gal_wrap = ScrollableFrame(self.tab_catalog, bg=BG)
@@ -928,9 +1050,9 @@ class CostosApp(tk.Tk):
             brow = tk.Frame(card, bg=CARD)
             brow.pack(fill="x")
             pid = p["id"]
-            ttk.Button(brow, text="Costear", style="Accent.TButton", command=lambda x=pid: (self._load_product_into_editor(x), self.nb.select(1))).pack(side="left", padx=(0, 3))
-            ttk.Button(brow, text="Foto", style="Ghost.TButton", command=lambda x=pid: self._quick_upload_photo(x)).pack(side="left", padx=(0, 3))
-            ttk.Button(brow, text="Borrar", style="Danger.TButton", command=lambda x=pid: self._delete_product(x)).pack(side="right")
+            ttk.Button(brow, text=tr(lang, "cat_btn_cost"), style="Accent.TButton", command=lambda x=pid: (self._load_product_into_editor(x), self.nb.select(1))).pack(side="left", padx=(0, 3))
+            ttk.Button(brow, text=tr(lang, "cat_btn_photo"), style="Ghost.TButton", command=lambda x=pid: self._quick_upload_photo(x)).pack(side="left", padx=(0, 3))
+            ttk.Button(brow, text=tr(lang, "cat_btn_del"), style="Danger.TButton", command=lambda x=pid: self._delete_product(x)).pack(side="right")
 
         # Bottom: Monthly Sales Budget & Break-Even Panel
         b_box = tk.Frame(self.tab_catalog, bg=CARD, highlightbackground=ACCENT, highlightthickness=1, padx=10, pady=8)
@@ -1027,13 +1149,18 @@ class CostosApp(tk.Tk):
 
     # ------------------------------------------------------------------ Tab 4: Supplies (ING / EMQ / BD)
     def _build_supplies_tab(self) -> None:
+        lang = self._lang()
         top = ttk.Frame(self.tab_supplies, style="Panel.TFrame", padding=(10, 8))
         top.pack(fill="x")
 
         self.var_sup_filter = tk.StringVar(value="TODAS")
-        ttk.Label(top, text="📦 Catalogo de Insumos Variables | Filtrar:", style="PanelText.TLabel").pack(side="left", padx=(0, 8))
-        for label, val in [("Todos", "TODAS"), ("🥩 Ingredientes", "ING"), ("📦 Empaques", "EMQ"), ("🥤 Bebidas", "BD")]:
-            ttk.Radiobutton(top, text=label, value=val, variable=self.var_sup_filter, command=self._refresh_supplies_table).pack(side="left", padx=4)
+        self.lbl_sup_hdr = ttk.Label(top, text=tr(lang, "sup_hdr"), style="PanelText.TLabel")
+        self.lbl_sup_hdr.pack(side="left", padx=(0, 8))
+        self.rb_sup_filters: list[ttk.Radiobutton] = []
+        for label, val in zip(tr(lang, "sup_filters"), ["TODAS", "ING", "EMQ", "BD"]):
+            rb = ttk.Radiobutton(top, text=label, value=val, variable=self.var_sup_filter, command=self._refresh_supplies_table)
+            rb.pack(side="left", padx=4)
+            self.rb_sup_filters.append(rb)
 
         form = tk.Frame(self.tab_supplies, bg=CARD, highlightbackground=BORDER, highlightthickness=1, padx=10, pady=8)
         form.pack(fill="x", padx=6, pady=6)
@@ -1057,8 +1184,10 @@ class CostosApp(tk.Tk):
             tk.Label(form, text=lbl, bg=CARD, fg=TEXT, font=("Segoe UI", 8, "bold")).pack(side="left", padx=(6, 3))
             w.pack(side="left", padx=(0, 6))
 
-        ttk.Button(form, text="💾 Guardar Insumo", style="Success.TButton", command=self._save_supply).pack(side="right", padx=3)
-        ttk.Button(form, text="🧹 Limpiar", style="Ghost.TButton", command=self._clear_supply_form).pack(side="right", padx=3)
+        self.btn_sup_save = ttk.Button(form, text=tr(lang, "sup_btn_save"), style="Success.TButton", command=self._save_supply)
+        self.btn_sup_save.pack(side="right", padx=3)
+        self.btn_sup_clear = ttk.Button(form, text=tr(lang, "sup_btn_clear"), style="Ghost.TButton", command=self._clear_supply_form)
+        self.btn_sup_clear.pack(side="right", padx=3)
 
         cols = ["cat", "corr", "name", "plote", "ulote", "sin_e", "err", "con_e", "med"]
         self.tree_supplies = ttk.Treeview(self.tab_supplies, columns=cols, show="headings", height=18)
@@ -1080,8 +1209,10 @@ class CostosApp(tk.Tk):
 
         bot = tk.Frame(self.tab_supplies, bg=BG, padx=6, pady=4)
         bot.pack(fill="x")
-        ttk.Button(bot, text="✏️ Editar Seleccionado", style="Accent.TButton", command=self._load_supply_for_edit).pack(side="left", padx=(0, 4))
-        ttk.Button(bot, text="🗑️ Eliminar Insumo", style="Danger.TButton", command=self._delete_supply).pack(side="left")
+        self.btn_sup_edit = ttk.Button(bot, text=tr(lang, "sup_btn_edit"), style="Accent.TButton", command=self._load_supply_for_edit)
+        self.btn_sup_edit.pack(side="left", padx=(0, 4))
+        self.btn_sup_del = ttk.Button(bot, text=tr(lang, "sup_btn_del"), style="Danger.TButton", command=self._delete_supply)
+        self.btn_sup_del.pack(side="left")
 
     def _refresh_supplies_table(self) -> None:
         cat = self.var_sup_filter.get()
@@ -1156,10 +1287,12 @@ class CostosApp(tk.Tk):
 
     # ------------------------------------------------------------------ Tab 5: Labor MOD & Factor Prestacional
     def _build_labor_tab(self) -> None:
+        lang = self._lang()
         top_box = tk.Frame(self.tab_labor, bg=CARD, highlightbackground=BORDER, highlightthickness=1, padx=10, pady=8)
         top_box.pack(fill="x", padx=6, pady=6)
 
-        tk.Label(top_box, text="👷 FACTOR PRESTACIONAL & DIAS HABILES (COLOMBIA)", bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold")).pack(anchor="w")
+        self.lbl_lab_hdr = tk.Label(top_box, text=tr(lang, "lab_hdr"), bg=CARD, fg=CYAN, font=("Segoe UI", 10, "bold"))
+        self.lbl_lab_hdr.pack(anchor="w")
 
         ctrl = tk.Frame(top_box, bg=CARD)
         ctrl.pack(fill="x", pady=(6, 4))
@@ -1191,8 +1324,9 @@ class CostosApp(tk.Tk):
             tk.Label(rform, text=lbl, bg=CARD, fg=TEXT, font=("Segoe UI", 8, "bold")).pack(side="left", padx=(6, 3))
             ttk.Entry(rform, textvariable=var, width=w).pack(side="left", padx=(0, 6))
 
-        ttk.Button(rform, text="💾 Guardar Cargo", style="Success.TButton", command=self._save_role).pack(side="right", padx=3)
-        ttk.Button(rform, text="🧹 Limpiar", style="Ghost.TButton", command=self._clear_role_form).pack(side="right", padx=3)
+        self.btn_lab_save = ttk.Button(rform, text=tr(lang, "lab_btn_save"), style="Success.TButton", command=self._save_role)
+        self.btn_lab_save.pack(side="right", padx=3)
+        ttk.Button(rform, text="🧹", style="Ghost.TButton", command=self._clear_role_form).pack(side="right", padx=3)
 
         cols = ["corr", "dept", "sal", "emp", "hrd", "d_hab", "h_net", "fac", "vh_sin", "vh_con", "vmin"]
         self.tree_labor = ttk.Treeview(self.tab_labor, columns=cols, show="headings", height=12)
@@ -1216,8 +1350,10 @@ class CostosApp(tk.Tk):
 
         bot = tk.Frame(self.tab_labor, bg=BG, padx=6, pady=4)
         bot.pack(fill="x")
-        ttk.Button(bot, text="✏️ Editar Cargo", style="Accent.TButton", command=self._load_role_for_edit).pack(side="left", padx=(0, 4))
-        ttk.Button(bot, text="🗑️ Eliminar Cargo", style="Danger.TButton", command=self._delete_role).pack(side="left")
+        self.btn_lab_edit = ttk.Button(bot, text=tr(lang, "lab_btn_edit"), style="Accent.TButton", command=self._load_role_for_edit)
+        self.btn_lab_edit.pack(side="left", padx=(0, 4))
+        self.btn_lab_del = ttk.Button(bot, text=tr(lang, "lab_btn_del"), style="Danger.TButton", command=self._delete_role)
+        self.btn_lab_del.pack(side="left")
 
     def _on_workdays_mode_changed(self) -> None:
         self.repo.update_config(workdays_mode=self.workdays_mode_var.get())
@@ -1301,6 +1437,7 @@ class CostosApp(tk.Tk):
 
     # ------------------------------------------------------------------ Tab 6: Fixed Costs & CIF Rates
     def _build_fixed_tab(self) -> None:
+        lang = self._lang()
         form = tk.Frame(self.tab_fixed, bg=CARD, highlightbackground=BORDER, highlightthickness=1, padx=10, pady=8)
         form.pack(fill="x", padx=6, pady=6)
 
@@ -1318,8 +1455,9 @@ class CostosApp(tk.Tk):
             tk.Label(form, text=lbl, bg=CARD, fg=TEXT, font=("Segoe UI", 8, "bold")).pack(side="left", padx=(6, 3))
             w.pack(side="left", padx=(0, 6))
 
-        ttk.Button(form, text="💾 Guardar Gasto Fijo", style="Success.TButton", command=self._save_fixed_cost).pack(side="right", padx=3)
-        ttk.Button(form, text="🧹 Limpiar", style="Ghost.TButton", command=self._clear_fc_form).pack(side="right", padx=3)
+        self.btn_fc_save = ttk.Button(form, text=tr(lang, "fc_btn_save"), style="Success.TButton", command=self._save_fixed_cost)
+        self.btn_fc_save.pack(side="right", padx=3)
+        ttk.Button(form, text="🧹", style="Ghost.TButton", command=self._clear_fc_form).pack(side="right", padx=3)
 
         body = ttk.Frame(self.tab_fixed)
         body.pack(fill="both", expand=True, padx=6, pady=(0, 6))
@@ -1345,8 +1483,10 @@ class CostosApp(tk.Tk):
 
         bot = tk.Frame(left, bg=BG, pady=4)
         bot.pack(fill="x")
-        ttk.Button(bot, text="✏️ Editar Gasto", style="Accent.TButton", command=self._load_fc_for_edit).pack(side="left", padx=(0, 4))
-        ttk.Button(bot, text="🗑️ Eliminar Gasto", style="Danger.TButton", command=self._delete_fixed_cost).pack(side="left")
+        self.btn_fc_edit = ttk.Button(bot, text=tr(lang, "fc_btn_edit"), style="Accent.TButton", command=self._load_fc_for_edit)
+        self.btn_fc_edit.pack(side="left", padx=(0, 4))
+        self.btn_fc_del = ttk.Button(bot, text=tr(lang, "fc_btn_del"), style="Danger.TButton", command=self._delete_fixed_cost)
+        self.btn_fc_del.pack(side="left")
 
         right = tk.Frame(body, bg=CARD, highlightbackground=BORDER, highlightthickness=1, padx=10, pady=8)
         right.grid(row=0, column=1, sticky="nsew")
@@ -1354,14 +1494,16 @@ class CostosApp(tk.Tk):
         self.var_fc_total = tk.StringVar(value="COSTO FIJO TOTAL: $ 0.00 / mes")
         tk.Label(right, textvariable=self.var_fc_total, bg=CARD, fg=WARN, font=("Segoe UI", 11, "bold"), anchor="w").pack(fill="x", pady=(0, 6))
 
-        tk.Label(right, text="DISTRIBUCION POR CATEGORIA", bg=CARD, fg=CYAN, font=("Segoe UI", 9, "bold"), anchor="w").pack(fill="x")
+        self.lbl_fc_dist_hdr = tk.Label(right, text=tr(lang, "fc_dist_hdr"), bg=CARD, fg=CYAN, font=("Segoe UI", 9, "bold"), anchor="w")
+        self.lbl_fc_dist_hdr.pack(fill="x")
         self.tree_fc_bd = ttk.Treeview(right, columns=["tipo", "imp", "pct"], show="headings", height=7)
         for cid, txt, w, anc in [("tipo", "Categoria", 190, "w"), ("imp", "Mensual ($)", 115, "e"), ("pct", "%", 70, "e")]:
             self.tree_fc_bd.heading(cid, text=txt, anchor=anc)
             self.tree_fc_bd.column(cid, width=w, anchor=anc)
         self.tree_fc_bd.pack(fill="x", pady=(4, 10))
 
-        tk.Label(right, text="TASAS CIF (doble clic para cambiar Volumen)", bg=CARD, fg=CYAN, font=("Segoe UI", 9, "bold"), anchor="w").pack(fill="x")
+        self.lbl_fc_cif_hdr = tk.Label(right, text=tr(lang, "fc_cif_hdr"), bg=CARD, fg=CYAN, font=("Segoe UI", 9, "bold"), anchor="w")
+        self.lbl_fc_cif_hdr.pack(fill="x")
         self.tree_cif = ttk.Treeview(right, columns=["unid", "vol", "tasa"], show="headings", height=5)
         for cid, txt, w, anc in [("unid", "Unidad de Medida", 160, "w"), ("vol", "Volumen Mes", 105, "e"), ("tasa", "Tasa CIF ($)", 110, "e")]:
             self.tree_cif.heading(cid, text=txt, anchor=anc)
