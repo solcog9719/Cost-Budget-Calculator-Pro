@@ -29,6 +29,24 @@
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+    SEED["Données Initiales BARRILAZO<br/>data/seed_barrilazo.json"] --> DB["SQLite + Stockage Médias<br/>engine/storage.py<br/>(data/costeo_barril.db + data/media/)"]
+    DB --> COST["Moteur Coûts & Main-d'œuvre<br/>engine/costing.py"]
+    DB --> KAR["Kardex Coût Moyen Pondéré<br/>engine/kardex.py"]
+    DB --> SCV["Scénarios & CVP<br/>engine/scenarios_cvu.py"]
+    KAR --> ACC["Comptabilité & 3 États<br/>engine/accounting.py"]
+    DB --> ACC
+    COST --> UI["Interface Desktop Tkinter + Matplotlib<br/>desktop_app.py (10 Onglets)"]
+    KAR --> UI
+    SCV --> UI
+    ACC --> UI
+```
+
+---
+
 ## Les 10 Onglets de l'Application
 
 | # | Onglet | Contenu principal |

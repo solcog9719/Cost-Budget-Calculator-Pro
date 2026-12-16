@@ -29,6 +29,24 @@
 
 ---
 
+## アーキテクチャ
+
+```mermaid
+flowchart LR
+    SEED["BARRILAZO 初期データ<br/>data/seed_barrilazo.json"] --> DB["SQLite + メディア保存<br/>engine/storage.py<br/>(data/costeo_barril.db + data/media/)"]
+    DB --> COST["原価・労務費エンジン<br/>engine/costing.py"]
+    DB --> KAR["総平均法 Kardex<br/>engine/kardex.py"]
+    DB --> SCV["シナリオ＆CVP分析<br/>engine/scenarios_cvu.py"]
+    KAR --> ACC["会計＆財務三表<br/>engine/accounting.py"]
+    DB --> ACC
+    COST --> UI["Tkinter + Matplotlib デスクトップUI<br/>desktop_app.py (10タブ)"]
+    KAR --> UI
+    SCV --> UI
+    ACC --> UI
+```
+
+---
+
 ## デスクトップ UI（全10タブ）
 
 | # | タブ | 主な内容 |

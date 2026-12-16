@@ -29,6 +29,24 @@
 
 ---
 
+## Architektur
+
+```mermaid
+flowchart LR
+    SEED["BARRILAZO Echtdaten-Seed<br/>data/seed_barrilazo.json"] --> DB["SQLite + Medienspeicher<br/>engine/storage.py<br/>(data/costeo_barril.db + data/media/)"]
+    DB --> COST["Kalkulations- & Lohn-Engine<br/>engine/costing.py"]
+    DB --> KAR["Kardex Gleitender Ø<br/>engine/kardex.py"]
+    DB --> SCV["Szenarien & CVP<br/>engine/scenarios_cvu.py"]
+    KAR --> ACC["Buchhaltung & 3 Abschlüsse<br/>engine/accounting.py"]
+    DB --> ACC
+    COST --> UI["Tkinter + Matplotlib Desktop-UI<br/>desktop_app.py (10 Tabs)"]
+    KAR --> UI
+    SCV --> UI
+    ACC --> UI
+```
+
+---
+
 ## Die 10 Tabs der Desktop-App
 
 | # | Tab | Inhalt |

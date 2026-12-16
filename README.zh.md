@@ -29,6 +29,24 @@
 
 ---
 
+## 系统架构
+
+```mermaid
+flowchart LR
+    SEED["BARRILAZO 真实初始数据<br/>data/seed_barrilazo.json"] --> DB["SQLite + 媒体图片存储<br/>engine/storage.py<br/>(data/costeo_barril.db + data/media/)"]
+    DB --> COST["产品成本与人工引擎<br/>engine/costing.py"]
+    DB --> KAR["加权平均库存 Kardex<br/>engine/kardex.py"]
+    DB --> SCV["情景模拟与量本利 CVP<br/>engine/scenarios_cvu.py"]
+    KAR --> ACC["POS 会计与三大报表<br/>engine/accounting.py"]
+    DB --> ACC
+    COST --> UI["Tkinter + Matplotlib 桌面界面<br/>desktop_app.py (10个标签页)"]
+    KAR --> UI
+    SCV --> UI
+    ACC --> UI
+```
+
+---
+
 ## 桌面端 10 大功能模块
 
 | # | 标签页 | 核心内容 |
