@@ -34,15 +34,15 @@
 | # | Tab | Inhalt |
 |---|---|---|
 | 1 | **Dashboard** | KPI-Karten + 4 Matplotlib-Diagramme (Preis vs. CPT, Kostenverteilung, Fixkosten, Stückgewinn) |
-| 2 | **Costeo (+ Foto)** | Produktfoto-Upload, Rezeptur-Builder (`ING/EMQ/BD/MOD/CIF`), Margen-/Aufschlagkalkulation |
-| 3 | **Catálogo** | Visuelle Produktkarten-Galerie + monatliches Verkaufsbudget & Break-Even |
-| 4 | **Insumos** | CRUD für Zutaten, Verpackung und Getränke mit Schwundmarge |
-| 5 | **MOD** | Lohnzusatzfaktor (`1.4738`), Arbeitstage, Stunden- und Minutensätze |
-| 6 | **Costos Fijos** | Periodisierte Fixkosten + Kategorieübersicht & editierbare CIF-Sätze |
-| 7 | **Compras & Kardex CPP** | Einkaufsbuch mit Fracht, Kardex CPP und Lieferantendiagramm |
-| 8 | **Escenarios & CVU** | Preis-/Mengensimulator + Ein-/Mehrprodukt-CVU und Break-Even-Kurve |
-| 9 | **Contabilidad (POS)** | POS-Verkäufe, Fixkostenzahlungen, Hauptbuchjournal & Eröffnungssalden |
-| 10 | **3 Estados Fin. & KPIs** | GuV, Cashflow, Bilanz, 6 Kennzahlenkarten & 4 Executive-Diagramme |
+| 2 | **Kalkulation (+ Foto)** | Produktfoto-Upload, Rezeptur-Builder (`ING/EMQ/BD/MOD/CIF`), Margen-/Aufschlagkalkulation |
+| 3 | **Katalog** | Visuelle Produktkarten-Galerie + monatliches Verkaufsbudget & Break-Even |
+| 4 | **Materialien** | CRUD für Zutaten, Verpackung und Getränke mit Schwundmarge |
+| 5 | **Arbeit (MOD)** | Lohnzusatzfaktor (`1.4738`), Arbeitstage, Stunden- und Minutensätze |
+| 6 | **Fixkosten** | Periodisierte Fixkosten + Kategorieübersicht & editierbare CIF-Sätze |
+| 7 | **Einkauf & Kardex** | Einkaufsbuch mit Fracht, Kardex CPP und Lieferantendiagramm |
+| 8 | **Szenarien & CVP** | Preis-/Mengensimulator + Ein-/Mehrprodukt-CVP und Break-Even-Kurve |
+| 9 | **Buchhaltung (POS)** | POS-Verkäufe, Fixkostenzahlungen, Hauptbuchjournal & Eröffnungssalden |
+| 10 | **3 Abschlüsse & KPIs** | GuV, Cashflow, Bilanz, 6 Kennzahlenkarten & 4 Executive-Diagramme |
 
 ---
 
@@ -63,5 +63,5 @@ pip install -r requirements.txt
 
 ## Dokumentation & Lizenz
 
-- [Arquitectura, Costeo, MOD y Fotos](docs/ARQUITECTURA_COSTEO_Y_BARRIL.md) · [Kardex y CVU](docs/KARDEX_Y_CVU.md) · [Contabilidad y Estados](docs/CONTABILIDAD_Y_ESTADOS.md) · [Guía del Usuario](docs/GUIA_USUARIO.md)
+- [Architektur, Kalkulation, Arbeit & Fotos (ES)](docs/ARQUITECTURA_COSTEO_Y_BARRIL.md) · [Kardex & CVP-Analyse (ES)](docs/KARDEX_Y_CVU.md) · [Buchhaltung & Finanzberichte (ES)](docs/CONTABILIDAD_Y_ESTADOS.md) · [Benutzerhandbuch (ES)](docs/GUIA_USUARIO.md)
 - Veröffentlicht unter der [MIT-Lizenz](LICENSE).

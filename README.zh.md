@@ -33,16 +33,16 @@
 
 | # | 标签页 | 核心内容 |
 |---|---|---|
-| 1 | **Dashboard** | 核心 KPI 卡片 + 4 张 Matplotlib 图表（售价 vs CPT、成本构成、固定成本、单位利润） |
-| 2 | **Costeo (+ Foto)** | 产品照片上传、五要素配方编辑器（`ING/EMQ/BD/MOD/CIF`）、毛利/加成定价 |
-| 3 | **Catálogo** | 带缩略图的产品视觉卡片库 + 月度销售预算与保本点 |
-| 4 | **Insumos** | 原料、包材、饮品目录的增删改查与损耗计算 |
-| 5 | **MOD** | 社保福利系数（`1.4738`）、工作日计算与工时/分钟费率 |
-| 6 | **Costos Fijos** | 按频率折算月均固定成本 + 类别占比与可编辑 CIF 费率 |
-| 7 | **Compras & Kardex CPP** | 含运费采购账簿、加权平均库存台账与供应商分析图表 |
-| 8 | **Escenarios & CVU** | 成本与用量敏感性模拟 + 单品/多品 CVU 与保本曲线图 |
-| 9 | **Contabilidad (POS)** | POS 销售出库、固定费用支付、复式记账凭证与期初余额 |
-| 10 | **3 Estados Fin. & KPIs** | 利润表、现金流量表、资产负债表、6 项 KPI 卡片与 4 张管理图表 |
+| 1 | **高管看板** | 核心 KPI 卡片 + 4 张 Matplotlib 图表（售价 vs CPT、成本构成、固定成本、单位利润） |
+| 2 | **产品成本 (+照片)** | 产品照片上传、五要素配方编辑器（`ING/EMQ/BD/MOD/CIF`）、毛利/加成定价 |
+| 3 | **产品图库** | 带缩略图的产品视觉卡片库 + 月度销售预算与保本点 |
+| 4 | **原料耗材** | 原料、包材、饮品目录的增删改查与损耗计算 |
+| 5 | **直接人工** | 社保福利系数（`1.4738`）、工作日计算与工时/分钟费率 |
+| 6 | **固定成本** | 按频率折算月均固定成本 + 类别占比与可编辑 CIF 费率 |
+| 7 | **采购与加权库存** | 含运费采购账簿、加权平均库存台账与供应商分析图表 |
+| 8 | **情景与量本利CVP** | 成本与用量敏感性模拟 + 单品/多品 CVP 与保本曲线图 |
+| 9 | **会计记账 (POS)** | POS 销售出库、固定费用支付、复式记账凭证与期初余额 |
+| 10 | **三大报表与KPI** | 利润表、现金流量表、资产负债表、6 项 KPI 卡片与 4 张管理图表 |
 
 ---
 
@@ -63,5 +63,5 @@ pip install -r requirements.txt
 
 ## 技术文档与开源协议
 
-- [Arquitectura, Costeo, MOD y Fotos](docs/ARQUITECTURA_COSTEO_Y_BARRIL.md) · [Kardex y CVU](docs/KARDEX_Y_CVU.md) · [Contabilidad y Estados](docs/CONTABILIDAD_Y_ESTADOS.md) · [Guía del Usuario](docs/GUIA_USUARIO.md)
+- [架构设计、成本核算、人工与产品图片说明 (ES)](docs/ARQUITECTURA_COSTEO_Y_BARRIL.md) · [加权平均库存、情景与本量利 CVP (ES)](docs/KARDEX_Y_CVU.md) · [会计核算与三大财务报表规范 (ES)](docs/CONTABILIDAD_Y_ESTADOS.md) · [用户操作指南 (ES)](docs/GUIA_USUARIO.md)
 - 基于 [MIT License](LICENSE) 开源。

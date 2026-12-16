@@ -56,15 +56,15 @@ flowchart LR
 | # | Tab | Highlights |
 |---|---|---|
 | 1 | **Dashboard** | KPI cards + 4 Matplotlib charts (Price vs CPT, Cost Breakdown, Fixed Costs, Unit Profit & Margin) |
-| 2 | **Costeo (+ Foto)** | Product photo uploader, recipe builder (`ING/EMQ/BD/MOD/CIF`), Margin vs Markup pricing |
-| 3 | **Catálogo** | Visual product card gallery with thumbnails + Monthly Sales Budget & Break-Even simulator |
-| 4 | **Insumos** | CRUD for Ingredients, Packaging, and Beverages with spoilage margin |
-| 5 | **MOD** | Colombia payroll surcharge (`1.4738`), workdays calendar, hourly & per-minute rates |
-| 6 | **Costos Fijos** | Frequency-prorated fixed costs + category breakdown + editable CIF rates |
-| 7 | **Compras & Kardex CPP** | Purchase book (with freight), Weighted Average Kardex ledger, supplier analytics |
-| 8 | **Escenarios & CVU** | Ingredient cost/qty simulator + Uniproduct/Multiproduct CVU & break-even chart |
-| 9 | **Contabilidad (POS)** | POS sales (auto-Kardex deduction), fixed-cost payments, double-entry journal & opening balances |
-| 10 | **3 Estados Fin. & KPIs** | Income Statement, Cash Flow, balanced Balance Sheet (`$0.00`), KPI cards & 4 executive charts |
+| 2 | **Costing (+ Photo)** | Product photo uploader, recipe builder (`ING/EMQ/BD/MOD/CIF`), Margin vs Markup pricing |
+| 3 | **Catalog** | Visual product card gallery with thumbnails + Monthly Sales Budget & Break-Even simulator |
+| 4 | **Supplies** | CRUD for Ingredients, Packaging, and Beverages with spoilage margin |
+| 5 | **Labor (MOD)** | Payroll surcharge factor (`1.4738`), workdays calendar, hourly & per-minute rates |
+| 6 | **Fixed Costs** | Frequency-prorated fixed costs + category breakdown + editable CIF rates |
+| 7 | **Purchases & Kardex** | Purchase book (with freight), Weighted Average Kardex ledger, supplier analytics |
+| 8 | **Scenarios & CVP** | Ingredient cost/qty simulator + Uniproduct/Multiproduct CVP & break-even chart |
+| 9 | **Accounting (POS)** | POS sales (auto-Kardex deduction), fixed-cost payments, double-entry journal & opening balances |
+| 10 | **3 Fin. Statements & KPIs** | Income Statement, Cash Flow, balanced Balance Sheet (`$0.00`), KPI cards & 4 executive charts |
 
 ---
 
@@ -130,12 +130,12 @@ pip install -r requirements.txt
 
 ---
 
-## Detailed Documentation (Spanish)
+## Technical Reference (Spanish Docs)
 
-- [Arquitectura, Costeo, MOD y Fotos](docs/ARQUITECTURA_COSTEO_Y_BARRIL.md)
-- [Kardex Promedio Ponderado, Escenarios y CVU](docs/KARDEX_Y_CVU.md)
-- [Sistema Contable y 3 Estados Financieros](docs/CONTABILIDAD_Y_ESTADOS.md)
-- [Guía de Operación del Usuario](docs/GUIA_USUARIO.md)
+- [Architecture, Costing, Direct Labor & Photos (ES)](docs/ARQUITECTURA_COSTEO_Y_BARRIL.md)
+- [Weighted Average Kardex, Scenarios & CVU/CVP (ES)](docs/KARDEX_Y_CVU.md)
+- [Accounting & 3 Financial Statements (ES)](docs/CONTABILIDAD_Y_ESTADOS.md)
+- [User Operations Guide (ES)](docs/GUIA_USUARIO.md)
 
 ---
 

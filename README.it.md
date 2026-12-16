@@ -34,15 +34,15 @@
 | # | Scheda | Dettagli |
 |---|---|---|
 | 1 | **Dashboard** | KPI direzionali + 4 grafici Matplotlib (Prezzo vs CPT, Composizione, Costi Fissi, Utile Unitario) |
-| 2 | **Costeo (+ Foto)** | Foto prodotto, composizione ricetta (`ING/EMQ/BD/MOD/CIF`), calcolo prezzo |
-| 3 | **Catálogo** | Galleria visiva con miniature + Budget Mensile Vendite e Break-Even |
-| 4 | **Insumos** | Gestione Ingredienti, Imballaggi e Bevande con margine di scarto |
-| 5 | **MOD** | Fattore previdenziale (`1.4738`), giorni lavorativi, tariffa oraria e al minuto |
-| 6 | **Costos Fijos** | Costi fissi ripartiti per frequenza + riepilogo categorie e tassi CIF |
-| 7 | **Compras & Kardex CPP** | Registro acquisti con trasporto, Kardex CPP e analisi fornitori |
-| 8 | **Escenarios & CVU** | Simulatore prezzi/quantità + CVU monoprodotto/multiprodotto e grafico |
-| 9 | **Contabilidad (POS)** | Vendite POS, pagamento costi fissi, libro giornale e saldi iniziali |
-| 10 | **3 Estados Fin. & KPIs** | Conto Economico, Flusso di Cassa, Stato Patrimoniale, 6 KPI e 4 grafici |
+| 2 | **Costi (+ Foto)** | Foto prodotto, composizione ricetta (`ING/EMQ/BD/MOD/CIF`), calcolo prezzo |
+| 3 | **Catalogo** | Galleria visiva con miniature + Budget Mensile Vendite e Break-Even |
+| 4 | **Materiali** | Gestione Ingredienti, Imballaggi e Bevande con margine di scarto |
+| 5 | **Manodopera** | Fattore previdenziale (`1.4738`), giorni lavorativi, tariffa oraria e al minuto |
+| 6 | **Costi Fissi** | Costi fissi ripartiti per frequenza + riepilogo categorie e tassi CIF |
+| 7 | **Acquisti & Kardex** | Registro acquisti con trasporto, Kardex CMP e analisi fornitori |
+| 8 | **Scenari & CVP** | Simulatore prezzi/quantità + CVP monoprodotto/multiprodotto e grafico |
+| 9 | **Contabilità (POS)** | Vendite POS, pagamento costi fissi, libro giornale e saldi iniziali |
+| 10 | **3 Bilanci & KPI** | Conto Economico, Flusso di Cassa, Stato Patrimoniale, 6 KPI e 4 grafici |
 
 ---
 
@@ -63,5 +63,5 @@ pip install -r requirements.txt
 
 ## Documentazione e Licenza
 
-- [Arquitectura, Costeo, MOD y Fotos](docs/ARQUITECTURA_COSTEO_Y_BARRIL.md) · [Kardex y CVU](docs/KARDEX_Y_CVU.md) · [Contabilidad y Estados](docs/CONTABILIDAD_Y_ESTADOS.md) · [Guía del Usuario](docs/GUIA_USUARIO.md)
+- [Architettura, Costi, Manodopera e Foto (ES)](docs/ARQUITECTURA_COSTEO_Y_BARRIL.md) · [Kardex & Analisi CVP (ES)](docs/KARDEX_Y_CVU.md) · [Contabilità e Bilanci (ES)](docs/CONTABILIDAD_Y_ESTADOS.md) · [Guida Utente (ES)](docs/GUIA_USUARIO.md)
 - Rilasciato sotto licenza [MIT](LICENSE).

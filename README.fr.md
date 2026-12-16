@@ -33,16 +33,16 @@
 
 | # | Onglet | Contenu principal |
 |---|---|---|
-| 1 | **Dashboard** | KPIs exécutifs + 4 graphiques Matplotlib (Prix vs CPT, Structure, Coûts Fixes, Profit Unitaire) |
-| 2 | **Costeo (+ Foto)** | Photo du produit, constructeur de recette (`ING/EMQ/BD/MOD/CIF`) et calcul du prix |
-| 3 | **Catálogo** | Galerie visuelle avec vignettes + Budget Mensuel des Ventes et Seuil de Rentabilité |
-| 4 | **Insumos** | CRUD Ingrédients, Emballages et Boissons avec marge d'erreur |
-| 5 | **MOD** | Facteur de charges sociales (`1.4738`), jours ouvrés et coût horaire / par minute |
-| 6 | **Costos Fijos** | Charges fixes proratisées + ventilation par catégorie et taux CIF |
-| 7 | **Compras & Kardex CPP** | Livre d'achats avec fret, Kardex CMP et analyse fournisseurs |
-| 8 | **Escenarios & CVU** | Simulateur prix/quantité + CVU uniproduit/multiproduit et graphique |
-| 9 | **Contabilidad (POS)** | Ventes POS, paiements des charges fixes, journal comptable et soldes initiaux |
-| 10 | **3 Estados Fin. & KPIs** | Compte de Résultat, Flux de Trésorerie, Bilan, 6 KPIs et 4 graphiques exécutifs |
+| 1 | **Tableau de Bord** | KPIs exécutifs + 4 graphiques Matplotlib (Prix vs CPT, Structure, Coûts Fixes, Profit Unitaire) |
+| 2 | **Coût (+ Photo)** | Photo du produit, constructeur de recette (`ING/EMQ/BD/MOD/CIF`) et calcul du prix |
+| 3 | **Catalogue** | Galerie visuelle avec vignettes + Budget Mensuel des Ventes et Seuil de Rentabilité |
+| 4 | **Intrants** | CRUD Ingrédients, Emballages et Boissons avec marge d'erreur |
+| 5 | **Main-d'œuvre** | Facteur de charges sociales (`1.4738`), jours ouvrés et coût horaire / par minute |
+| 6 | **Coûts Fixes** | Charges fixes proratisées + ventilation par catégorie et taux CIF |
+| 7 | **Achats & Kardex** | Livre d'achats avec fret, Kardex CMP et analyse fournisseurs |
+| 8 | **Scénarios & CVP** | Simulateur prix/quantité + CVP uniproduit/multiproduit et graphique |
+| 9 | **Comptabilité (PDV)** | Ventes PDV, paiements des charges fixes, journal comptable et soldes initiaux |
+| 10 | **3 États Fin. & KPI** | Compte de Résultat, Flux de Trésorerie, Bilan, 6 KPIs et 4 graphiques exécutifs |
 
 ---
 
@@ -63,5 +63,5 @@ pip install -r requirements.txt
 
 ## Documentation & Licence
 
-- [Arquitectura, Costeo, MOD y Fotos](docs/ARQUITECTURA_COSTEO_Y_BARRIL.md) · [Kardex y CVU](docs/KARDEX_Y_CVU.md) · [Contabilidad y Estados](docs/CONTABILIDAD_Y_ESTADOS.md) · [Guía del Usuario](docs/GUIA_USUARIO.md)
+- [Architecture, Coûts, Main-d'œuvre et Photos (ES)](docs/ARQUITECTURA_COSTEO_Y_BARRIL.md) · [Kardex CMP, Scénarios et CVP (ES)](docs/KARDEX_Y_CVU.md) · [Comptabilité et États Financiers (ES)](docs/CONTABILIDAD_Y_ESTADOS.md) · [Guide Utilisateur (ES)](docs/GUIA_USUARIO.md)
 - Distribué sous licence [MIT](LICENSE).

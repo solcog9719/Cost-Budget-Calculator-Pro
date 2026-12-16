@@ -34,15 +34,15 @@
 | # | Aba | Destaques |
 |---|---|---|
 | 1 | **Dashboard** | KPIs executivos + 4 gráficos Matplotlib (Preço vs CPT, Composição, Custos Fixos, Lucro Unitário) |
-| 2 | **Costeo (+ Foto)** | Upload de foto do produto, montagem de receita (`ING/EMQ/BD/MOD/CIF`) e cálculo de preço |
+| 2 | **Custeio (+ Foto)** | Upload de foto do produto, montagem de receita (`ING/EMQ/BD/MOD/CIF`) e cálculo de preço |
 | 3 | **Catálogo** | Galeria visual com miniaturas + Orçamento Mensal de Vendas e Ponto de Equilíbrio |
 | 4 | **Insumos** | Cadastro CRUD de Ingredientes, Embalagens e Bebidas com margem de erro |
-| 5 | **MOD** | Encargos trabalhistas (`1.4738`), dias úteis e taxa por hora/minuto |
-| 6 | **Costos Fijos** | Custos fixos rateados por frequência + taxas CIF editáveis |
-| 7 | **Compras & Kardex CPP** | Livro de compras com frete, Kardex CPP e análise de fornecedores |
-| 8 | **Escenarios & CVU** | Simulador de preços/quantidades + CVU uniproduto/multiproduto e gráfico |
-| 9 | **Contabilidad (POS)** | Vendas POS, pagamentos de custos fixos, livro diário e saldos iniciais |
-| 10 | **3 Estados Fin. & KPIs** | DRE, Fluxo de Caixa, Balanço Patrimonial, 6 KPIs e 4 gráficos executivos |
+| 5 | **Mão de Obra** | Encargos trabalhistas (`1.4738`), dias úteis e taxa por hora/minuto |
+| 6 | **Custos Fixos** | Custos fixos rateados por frequência + taxas CIF editáveis |
+| 7 | **Compras & Kardex** | Livro de compras com frete, Kardex CMP e análise de fornecedores |
+| 8 | **Cenários & CVL** | Simulador de preços/quantidades + CVL uniproduto/multiproduto e gráfico |
+| 9 | **Contabilidade (PDV)** | Vendas PDV, pagamentos de custos fixos, livro diário e saldos iniciais |
+| 10 | **3 Demonstr. & KPIs** | DRE, Fluxo de Caixa, Balanço Patrimonial, 6 KPIs e 4 gráficos executivos |
 
 ---
 
@@ -63,5 +63,5 @@ pip install -r requirements.txt
 
 ## Documentação Técnica & Licença
 
-- [Arquitectura, Costeo, MOD y Fotos](docs/ARQUITECTURA_COSTEO_Y_BARRIL.md) · [Kardex y CVU](docs/KARDEX_Y_CVU.md) · [Contabilidad y Estados](docs/CONTABILIDAD_Y_ESTADOS.md) · [Guía del Usuario](docs/GUIA_USUARIO.md)
+- [Arquitetura, Custeio, Mão de Obra e Fotos (ES)](docs/ARQUITECTURA_COSTEO_Y_BARRIL.md) · [Kardex Médio Ponderado e CVL (ES)](docs/KARDEX_Y_CVU.md) · [Contabilidade e Demonstrações Financeiras (ES)](docs/CONTABILIDAD_Y_ESTADOS.md) · [Guia de Operação do Usuário (ES)](docs/GUIA_USUARIO.md)
 - Distribuído sob a licença [MIT](LICENSE).

@@ -33,16 +33,16 @@
 
 | # | タブ | 主な内容 |
 |---|---|---|
-| 1 | **Dashboard** | KPIカード + 4種のMatplotlibチャート（売価vs原価、原価構成比、固定費、単位利益） |
-| 2 | **Costeo (+ Foto)** | 製品写真登録、5要素レシピ編集（`ING/EMQ/BD/MOD/CIF`）、売価シミュレーション |
-| 3 | **Catálogo** | 写真付き製品カード一覧 + 月間売上予算・損益分岐点 |
-| 4 | **Insumos** | 原材料・包材・飲料の登録とロス率計算 |
-| 5 | **MOD** | 労務付加係数 (`1.4738`)、稼働日数、時間・分単価算出 |
-| 6 | **Costos Fijos** | 頻度別固定費の月次換算 + カテゴリ内訳＆CIF配賦率編集 |
-| 7 | **Compras & Kardex CPP** | 運賃込仕入帳、総平均Kardex台帳、仕入先別グラフ |
-| 8 | **Escenarios & CVU** | 原価/数量感度分析 + 単一/複合CVU・損益分岐図 |
-| 9 | **Contabilidad (POS)** | POS売上、固定費支払、複式仕訳帳、期首残高 |
-| 10 | **3 Estados Fin. & KPIs** | 損益計算書・CF・貸借対照表・6つのKPIカード・4つの経営グラフ |
+| 1 | **ダッシュボード** | KPIカード + 4種のMatplotlibチャート（売価vs原価、原価構成比、固定費、単位利益） |
+| 2 | **製品原価 (+写真)** | 製品写真登録、5要素レシピ編集（`ING/EMQ/BD/MOD/CIF`）、売価シミュレーション |
+| 3 | **カタログ** | 写真付き製品カード一覧 + 月間売上予算・損益分岐点 |
+| 4 | **原材料** | 原材料・包材・飲料の登録とロス率計算 |
+| 5 | **直接労務費** | 労務付加係数 (`1.4738`)、稼働日数、時間・分単価算出 |
+| 6 | **固定費** | 頻度別固定費の月次換算 + カテゴリ内訳＆CIF配賦率編集 |
+| 7 | **仕入・移動平均在庫** | 運賃込仕入帳、総平均Kardex台帳、仕入先別グラフ |
+| 8 | **シナリオ・CVP** | 原価/数量感度分析 + 単一/複合CVP・損益分岐図 |
+| 9 | **会計 (POS)** | POS売上、固定費支払、複式仕訳帳、期首残高 |
+| 10 | **財務3表・KPI** | 損益計算書・CF・貸借対照表・6つのKPIカード・4つの経営グラフ |
 
 ---
 
@@ -63,5 +63,5 @@ pip install -r requirements.txt
 
 ## 詳細ドキュメント & ライセンス
 
-- [Arquitectura, Costeo, MOD y Fotos](docs/ARQUITECTURA_COSTEO_Y_BARRIL.md) · [Kardex y CVU](docs/KARDEX_Y_CVU.md) · [Contabilidad y Estados](docs/CONTABILIDAD_Y_ESTADOS.md) · [Guía del Usuario](docs/GUIA_USUARIO.md)
+- [設計・原価計算・労務費・写真仕様 (ES)](docs/ARQUITECTURA_COSTEO_Y_BARRIL.md) · [移動平均在庫・シナリオ・CVP分析 (ES)](docs/KARDEX_Y_CVU.md) · [会計システム＆財務三表仕様 (ES)](docs/CONTABILIDAD_Y_ESTADOS.md) · [ユーザー操作ガイド (ES)](docs/GUIA_USUARIO.md)
 - [MIT License](LICENSE) の下で公開されています。
