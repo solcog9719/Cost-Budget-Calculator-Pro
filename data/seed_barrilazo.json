@@ -1,0 +1,3613 @@
+{
+  "supplies": [
+    {
+      "correlativo": 18,
+      "category": "ING",
+      "name": "Costilla de cerdo",
+      "precio_lote": 75000.0,
+      "unidades_lote": 2600.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "correlativo": 17,
+      "category": "ING",
+      "name": "Chicharron",
+      "precio_lote": 50000.0,
+      "unidades_lote": 1830.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "correlativo": 16,
+      "category": "ING",
+      "name": "Bollo limpio",
+      "precio_lote": 3000.0,
+      "unidades_lote": 1.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "correlativo": 15,
+      "category": "ING",
+      "name": "Lomo fino",
+      "precio_lote": 48000.0,
+      "unidades_lote": 500.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "correlativo": 14,
+      "category": "ING",
+      "name": "Punta anca",
+      "precio_lote": 100000.0,
+      "unidades_lote": 1100.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "correlativo": 13,
+      "category": "ING",
+      "name": "Pan brioche",
+      "precio_lote": 9900.0,
+      "unidades_lote": 6.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Unidades"
+    },
+    {
+      "correlativo": 12,
+      "category": "ING",
+      "name": "Queso cheddar",
+      "precio_lote": 16150.0,
+      "unidades_lote": 200.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "correlativo": 11,
+      "category": "ING",
+      "name": "Chorizo artesanal de cerdo",
+      "precio_lote": 31000.0,
+      "unidades_lote": 600.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "correlativo": 10,
+      "category": "ING",
+      "name": "Chorizo Santorrosano",
+      "precio_lote": 20450.0,
+      "unidades_lote": 400.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "correlativo": 9,
+      "category": "ING",
+      "name": "Limones",
+      "precio_lote": 400.0,
+      "unidades_lote": 1.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "correlativo": 8,
+      "category": "ING",
+      "name": "Sobres de salsa de tomate",
+      "precio_lote": 24000.0,
+      "unidades_lote": 102.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "correlativo": 7,
+      "category": "ING",
+      "name": "Azucar morena",
+      "precio_lote": 6000.0,
+      "unidades_lote": 1000.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "correlativo": 6,
+      "category": "ING",
+      "name": "Carbon",
+      "precio_lote": 23500.0,
+      "unidades_lote": 2500.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "correlativo": 5,
+      "category": "ING",
+      "name": "Pimienta negra molida",
+      "precio_lote": 18000.0,
+      "unidades_lote": 56.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "correlativo": 4,
+      "category": "ING",
+      "name": "Paprika ahumada",
+      "precio_lote": 26000.0,
+      "unidades_lote": 45.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "correlativo": 3,
+      "category": "ING",
+      "name": "Ajo en polvo",
+      "precio_lote": 1600.0,
+      "unidades_lote": 55.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "correlativo": 2,
+      "category": "ING",
+      "name": "Salsa BBQ",
+      "precio_lote": 25200.0,
+      "unidades_lote": 1100.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "correlativo": 1,
+      "category": "ING",
+      "name": "Sal marina gruesa",
+      "precio_lote": 7000.0,
+      "unidades_lote": 800.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "correlativo": 6,
+      "category": "EMQ",
+      "name": "Servilleta",
+      "precio_lote": 7000.0,
+      "unidades_lote": 150.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "correlativo": 5,
+      "category": "EMQ",
+      "name": "Palillos de madera",
+      "precio_lote": 10000.0,
+      "unidades_lote": 100.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "correlativo": 4,
+      "category": "EMQ",
+      "name": "Papel antigrasa",
+      "precio_lote": 9200.0,
+      "unidades_lote": 100.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "correlativo": 3,
+      "category": "EMQ",
+      "name": "Airpack 1 libra",
+      "precio_lote": 1131.0,
+      "unidades_lote": 1.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "correlativo": 2,
+      "category": "EMQ",
+      "name": "Bandeja de icopor",
+      "precio_lote": 16000.0,
+      "unidades_lote": 50.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "correlativo": 1,
+      "category": "BD",
+      "name": "Gaseosa coca cola",
+      "precio_lote": 13000.0,
+      "unidades_lote": 6.0,
+      "margen_error": 0.1,
+      "unidad_medida": "Unidades"
+    }
+  ],
+  "fixed_costs": [
+    {
+      "correlativo": 7,
+      "tipo": "Limpieza de equipos de cocina",
+      "concepto": "Equipos de cocina",
+      "importe": 20000.0,
+      "frecuencia": "semanal"
+    },
+    {
+      "correlativo": 6,
+      "tipo": "Transporte de equipos",
+      "concepto": "Equipos de cocina",
+      "importe": 25000.0,
+      "frecuencia": "semanal"
+    },
+    {
+      "correlativo": 5,
+      "tipo": "Mantenimiento de equipos",
+      "concepto": "Equipos de cocina",
+      "importe": 150000.0,
+      "frecuencia": "semestral"
+    },
+    {
+      "correlativo": 4,
+      "tipo": "Depreciacion de equipos",
+      "concepto": "Equipos de cocina",
+      "importe": 50000.0,
+      "frecuencia": "mensual"
+    },
+    {
+      "correlativo": 3,
+      "tipo": "Atencion al cliente",
+      "concepto": "Ramiro Lopez",
+      "importe": 750000.0,
+      "frecuencia": "mensual"
+    },
+    {
+      "correlativo": 2,
+      "tipo": "Auxiliar de cocina",
+      "concepto": "Francisco coronel",
+      "importe": 1500000.0,
+      "frecuencia": "mensual"
+    },
+    {
+      "correlativo": 1,
+      "tipo": "Chef",
+      "concepto": "Juan Ramirez",
+      "importe": 2000000.0,
+      "frecuencia": "mensual"
+    }
+  ],
+  "labor_roles": [
+    {
+      "correlativo": 2,
+      "departamento": "Cocina",
+      "salario": 1500000.0,
+      "empleados": 1,
+      "dias_ausencia": 0.0,
+      "horas_dia": 6.0
+    },
+    {
+      "correlativo": 1,
+      "departamento": "Cocina",
+      "salario": 2500000.0,
+      "empleados": 1,
+      "dias_ausencia": 0.0,
+      "horas_dia": 6.0
+    }
+  ],
+  "products": [
+    {
+      "correlativo": 14,
+      "name": "1 chicharrones + 1 lomo fino +  1 costilla bbq + chorizo + 3 gaseosas",
+      "category": "Combos",
+      "margen_objetivo": 0.37205548780487807,
+      "planned_monthly_qty": 36.0,
+      "items": [
+        {
+          "element_type": "ING",
+          "item_name": "Costilla de cerdo",
+          "quantity": 150.0,
+          "unit_cost": 31.73,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Lomo fino",
+          "quantity": 150.0,
+          "unit_cost": 105.6,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "BD",
+          "item_name": "Gaseosa coca cola",
+          "quantity": 3.0,
+          "unit_cost": 2383.33,
+          "unit_label": "Unidades",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Airpack 1 libra",
+          "quantity": 1.0,
+          "unit_cost": 1244.1,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Papel antigrasa",
+          "quantity": 1.0,
+          "unit_cost": 101.2,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Palillos de madera",
+          "quantity": 1.0,
+          "unit_cost": 110.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Servilleta",
+          "quantity": 4.0,
+          "unit_cost": 51.33,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Carbon",
+          "quantity": 165.0,
+          "unit_cost": 10.34,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Ajo en polvo",
+          "quantity": 0.5,
+          "unit_cost": 32.0,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Paprika ahumada",
+          "quantity": 0.3,
+          "unit_cost": 635.56,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Pimienta negra molida",
+          "quantity": 0.3,
+          "unit_cost": 353.57,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Salsa BBQ",
+          "quantity": 60.0,
+          "unit_cost": 25.2,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Limones",
+          "quantity": 4.0,
+          "unit_cost": 440.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Bollo limpio",
+          "quantity": 2.0,
+          "unit_cost": 3300.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Chicharron",
+          "quantity": 150.0,
+          "unit_cost": 30.05,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Chorizo artesanal de cerdo",
+          "quantity": 100.0,
+          "unit_cost": 56.83,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        }
+      ]
+    },
+    {
+      "correlativo": 13,
+      "name": "2 chicharrones + 2 lomo fino + 3 gaseosas",
+      "category": "Combos",
+      "margen_objetivo": 0.28216812499999994,
+      "planned_monthly_qty": 28.0,
+      "items": [
+        {
+          "element_type": "ING",
+          "item_name": "Lomo fino",
+          "quantity": 300.0,
+          "unit_cost": 105.6,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "BD",
+          "item_name": "Gaseosa coca cola",
+          "quantity": 3.0,
+          "unit_cost": 2383.33,
+          "unit_label": "Unidades",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Airpack 1 libra",
+          "quantity": 1.0,
+          "unit_cost": 1244.1,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Papel antigrasa",
+          "quantity": 1.0,
+          "unit_cost": 101.2,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Palillos de madera",
+          "quantity": 1.0,
+          "unit_cost": 110.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Servilleta",
+          "quantity": 4.0,
+          "unit_cost": 51.33,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Carbon",
+          "quantity": 180.0,
+          "unit_cost": 10.34,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Ajo en polvo",
+          "quantity": 0.5,
+          "unit_cost": 32.0,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Paprika ahumada",
+          "quantity": 0.3,
+          "unit_cost": 635.56,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Pimienta negra molida",
+          "quantity": 0.3,
+          "unit_cost": 353.57,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Salsa BBQ",
+          "quantity": 60.0,
+          "unit_cost": 25.2,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Limones",
+          "quantity": 4.0,
+          "unit_cost": 440.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Bollo limpio",
+          "quantity": 0.75,
+          "unit_cost": 3300.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Chicharron",
+          "quantity": 300.0,
+          "unit_cost": 30.05,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Chorizo artesanal de cerdo",
+          "quantity": 0.0,
+          "unit_cost": 56.83,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        }
+      ]
+    },
+    {
+      "correlativo": 12,
+      "name": "lomo fino + chicharron + chorizo + 2 gas",
+      "category": "Combos",
+      "margen_objetivo": 0.23306510638297867,
+      "planned_monthly_qty": 32.0,
+      "items": [
+        {
+          "element_type": "ING",
+          "item_name": "Lomo fino",
+          "quantity": 150.0,
+          "unit_cost": 105.6,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "BD",
+          "item_name": "Gaseosa coca cola",
+          "quantity": 2.0,
+          "unit_cost": 2383.33,
+          "unit_label": "Unidades",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Airpack 1 libra",
+          "quantity": 1.0,
+          "unit_cost": 1244.1,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Papel antigrasa",
+          "quantity": 1.0,
+          "unit_cost": 101.2,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Palillos de madera",
+          "quantity": 1.0,
+          "unit_cost": 110.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Servilleta",
+          "quantity": 4.0,
+          "unit_cost": 51.33,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Carbon",
+          "quantity": 60.074999999999996,
+          "unit_cost": 10.34,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Ajo en polvo",
+          "quantity": 0.35,
+          "unit_cost": 32.0,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Paprika ahumada",
+          "quantity": 0.22,
+          "unit_cost": 635.56,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Pimienta negra molida",
+          "quantity": 0.2,
+          "unit_cost": 353.57,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Salsa BBQ",
+          "quantity": 30.0,
+          "unit_cost": 25.2,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Limones",
+          "quantity": 4.0,
+          "unit_cost": 440.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Bollo limpio",
+          "quantity": 0.5,
+          "unit_cost": 3300.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Chicharron",
+          "quantity": 150.0,
+          "unit_cost": 30.05,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Chorizo artesanal de cerdo",
+          "quantity": 75.0,
+          "unit_cost": 56.83,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        }
+      ]
+    },
+    {
+      "correlativo": 11,
+      "name": "chorizo + chicharron + gaseosa",
+      "category": "Combos",
+      "margen_objetivo": 0.24850777777777774,
+      "planned_monthly_qty": 32.0,
+      "items": [
+        {
+          "element_type": "BD",
+          "item_name": "Gaseosa coca cola",
+          "quantity": 1.0,
+          "unit_cost": 2383.33,
+          "unit_label": "Unidades",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Airpack 1 libra",
+          "quantity": 1.0,
+          "unit_cost": 1244.1,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Papel antigrasa",
+          "quantity": 1.0,
+          "unit_cost": 101.2,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Palillos de madera",
+          "quantity": 1.0,
+          "unit_cost": 110.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Servilleta",
+          "quantity": 4.0,
+          "unit_cost": 51.33,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Carbon",
+          "quantity": 60.074999999999996,
+          "unit_cost": 10.34,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Ajo en polvo",
+          "quantity": 0.2,
+          "unit_cost": 32.0,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Paprika ahumada",
+          "quantity": 0.15,
+          "unit_cost": 635.56,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Pimienta negra molida",
+          "quantity": 0.12,
+          "unit_cost": 353.57,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Salsa BBQ",
+          "quantity": 15.0,
+          "unit_cost": 25.2,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Limones",
+          "quantity": 4.0,
+          "unit_cost": 440.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Bollo limpio",
+          "quantity": 0.5,
+          "unit_cost": 3300.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Chicharron",
+          "quantity": 200.0,
+          "unit_cost": 30.05,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Chorizo artesanal de cerdo",
+          "quantity": 100.0,
+          "unit_cost": 56.83,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        }
+      ]
+    },
+    {
+      "correlativo": 10,
+      "name": "Costilla BBQ 1200 gramos",
+      "category": "Especialidades",
+      "margen_objetivo": 0.3162917333333333,
+      "planned_monthly_qty": 32.0,
+      "items": [
+        {
+          "element_type": "EMQ",
+          "item_name": "Servilleta",
+          "quantity": 4.0,
+          "unit_cost": 51.33,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Palillos de madera",
+          "quantity": 2.0,
+          "unit_cost": 110.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Papel antigrasa",
+          "quantity": 1.0,
+          "unit_cost": 101.2,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Airpack 1 libra",
+          "quantity": 1.0,
+          "unit_cost": 1244.1,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Carbon",
+          "quantity": 360.0,
+          "unit_cost": 10.34,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Pimienta negra molida",
+          "quantity": 0.25,
+          "unit_cost": 353.57,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Paprika ahumada",
+          "quantity": 0.4,
+          "unit_cost": 635.56,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Ajo en polvo",
+          "quantity": 0.35,
+          "unit_cost": 32.0,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Sobres de salsa de tomate",
+          "quantity": 4.0,
+          "unit_cost": 258.82,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Salsa BBQ",
+          "quantity": 50.0,
+          "unit_cost": 25.2,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Limones",
+          "quantity": 4.0,
+          "unit_cost": 440.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Bollo limpio",
+          "quantity": 1.0,
+          "unit_cost": 3300.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Costilla de cerdo",
+          "quantity": 1200.0,
+          "unit_cost": 31.73,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        }
+      ]
+    },
+    {
+      "correlativo": 9,
+      "name": "Costilla BBQ 1000 gramos",
+      "category": "Especialidades",
+      "margen_objetivo": 0.3676864615384616,
+      "planned_monthly_qty": 36.0,
+      "items": [
+        {
+          "element_type": "EMQ",
+          "item_name": "Servilleta",
+          "quantity": 4.0,
+          "unit_cost": 51.33,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Palillos de madera",
+          "quantity": 2.0,
+          "unit_cost": 110.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Papel antigrasa",
+          "quantity": 1.0,
+          "unit_cost": 101.2,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Airpack 1 libra",
+          "quantity": 1.0,
+          "unit_cost": 1244.1,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Carbon",
+          "quantity": 300.0,
+          "unit_cost": 10.34,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Pimienta negra molida",
+          "quantity": 0.2,
+          "unit_cost": 353.57,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Paprika ahumada",
+          "quantity": 0.36,
+          "unit_cost": 635.56,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Ajo en polvo",
+          "quantity": 0.3,
+          "unit_cost": 32.0,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Sobres de salsa de tomate",
+          "quantity": 2.0,
+          "unit_cost": 258.82,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Salsa BBQ",
+          "quantity": 30.0,
+          "unit_cost": 25.2,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Limones",
+          "quantity": 4.0,
+          "unit_cost": 440.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Bollo limpio",
+          "quantity": 0.35,
+          "unit_cost": 3300.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Costilla de cerdo",
+          "quantity": 1000.0,
+          "unit_cost": 31.73,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        }
+      ]
+    },
+    {
+      "correlativo": 8,
+      "name": "Costilla BBQ 500 gramos",
+      "category": "Especialidades",
+      "margen_objetivo": 0.3852,
+      "planned_monthly_qty": 44.0,
+      "items": [
+        {
+          "element_type": "EMQ",
+          "item_name": "Servilleta",
+          "quantity": 4.0,
+          "unit_cost": 51.33,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Palillos de madera",
+          "quantity": 2.0,
+          "unit_cost": 110.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Papel antigrasa",
+          "quantity": 1.0,
+          "unit_cost": 101.2,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Airpack 1 libra",
+          "quantity": 1.0,
+          "unit_cost": 1244.1,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Carbon",
+          "quantity": 150.0,
+          "unit_cost": 10.34,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Pimienta negra molida",
+          "quantity": 0.1,
+          "unit_cost": 353.57,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Paprika ahumada",
+          "quantity": 0.18,
+          "unit_cost": 635.56,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Ajo en polvo",
+          "quantity": 0.15,
+          "unit_cost": 32.0,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Sobres de salsa de tomate",
+          "quantity": 1.0,
+          "unit_cost": 258.82,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Salsa BBQ",
+          "quantity": 15.0,
+          "unit_cost": 25.2,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Limones",
+          "quantity": 2.0,
+          "unit_cost": 440.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Bollo limpio",
+          "quantity": 0.2,
+          "unit_cost": 3300.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Costilla de cerdo",
+          "quantity": 500.0,
+          "unit_cost": 31.73,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        }
+      ]
+    },
+    {
+      "correlativo": 7,
+      "name": "Costilla BBQ 400 gramos",
+      "category": "Especialidades",
+      "margen_objetivo": 0.278608,
+      "planned_monthly_qty": 24.0,
+      "items": [
+        {
+          "element_type": "EMQ",
+          "item_name": "Servilleta",
+          "quantity": 4.0,
+          "unit_cost": 51.33,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Palillos de madera",
+          "quantity": 2.0,
+          "unit_cost": 110.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Papel antigrasa",
+          "quantity": 1.0,
+          "unit_cost": 101.2,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Airpack 1 libra",
+          "quantity": 1.0,
+          "unit_cost": 1244.1,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Carbon",
+          "quantity": 120.0,
+          "unit_cost": 10.34,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Pimienta negra molida",
+          "quantity": 0.1,
+          "unit_cost": 353.57,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Paprika ahumada",
+          "quantity": 0.18,
+          "unit_cost": 635.56,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Ajo en polvo",
+          "quantity": 0.15,
+          "unit_cost": 32.0,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Sobres de salsa de tomate",
+          "quantity": 1.0,
+          "unit_cost": 258.82,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Salsa BBQ",
+          "quantity": 15.0,
+          "unit_cost": 25.2,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Limones",
+          "quantity": 2.0,
+          "unit_cost": 440.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Bollo limpio",
+          "quantity": 0.2,
+          "unit_cost": 3300.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Costilla de cerdo",
+          "quantity": 400.0,
+          "unit_cost": 31.73,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        }
+      ]
+    },
+    {
+      "correlativo": 6,
+      "name": "Punta de anca de res angus",
+      "category": "Especialidades",
+      "margen_objetivo": 0.178388,
+      "planned_monthly_qty": 44.0,
+      "items": [
+        {
+          "element_type": "EMQ",
+          "item_name": "Servilleta",
+          "quantity": 4.0,
+          "unit_cost": 51.33,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Palillos de madera",
+          "quantity": 2.0,
+          "unit_cost": 110.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Papel antigrasa",
+          "quantity": 1.0,
+          "unit_cost": 101.2,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Airpack 1 libra",
+          "quantity": 1.0,
+          "unit_cost": 1244.1,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Carbon",
+          "quantity": 60.0,
+          "unit_cost": 10.34,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Pimienta negra molida",
+          "quantity": 0.12,
+          "unit_cost": 353.57,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Paprika ahumada",
+          "quantity": 0.2,
+          "unit_cost": 635.56,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Ajo en polvo",
+          "quantity": 0.15,
+          "unit_cost": 32.0,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Salsa BBQ",
+          "quantity": 15.0,
+          "unit_cost": 25.2,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Limones",
+          "quantity": 2.0,
+          "unit_cost": 440.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Bollo limpio",
+          "quantity": 0.25,
+          "unit_cost": 3300.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Punta anca",
+          "quantity": 200.0,
+          "unit_cost": 100.0,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        }
+      ]
+    },
+    {
+      "correlativo": 5,
+      "name": "Hamburguesa Angus Clasica 200 gr",
+      "category": "Especialidades",
+      "margen_objetivo": 0.23076944444444447,
+      "planned_monthly_qty": 40.0,
+      "items": [
+        {
+          "element_type": "EMQ",
+          "item_name": "Servilleta",
+          "quantity": 4.0,
+          "unit_cost": 51.33,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Papel antigrasa",
+          "quantity": 1.0,
+          "unit_cost": 101.2,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Airpack 1 libra",
+          "quantity": 1.0,
+          "unit_cost": 1244.1,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Carbon",
+          "quantity": 6.0,
+          "unit_cost": 10.34,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Ajo en polvo",
+          "quantity": 1.0,
+          "unit_cost": 32.0,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Paprika ahumada",
+          "quantity": 0.2,
+          "unit_cost": 635.56,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Pimienta negra molida",
+          "quantity": 0.35,
+          "unit_cost": 353.57,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Queso cheddar",
+          "quantity": 20.0,
+          "unit_cost": 88.83,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Punta anca",
+          "quantity": 83.59032346153847,
+          "unit_cost": 100.0,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Pan brioche",
+          "quantity": 1.0,
+          "unit_cost": 1815.0,
+          "unit_label": "Unidades",
+          "departamento": "Cocina"
+        }
+      ]
+    },
+    {
+      "correlativo": 4,
+      "name": "Chicharron ahumado al barril 350 gr",
+      "category": "Especialidades",
+      "margen_objetivo": 0.44864533333333334,
+      "planned_monthly_qty": 40.0,
+      "items": [
+        {
+          "element_type": "EMQ",
+          "item_name": "Servilleta",
+          "quantity": 4.0,
+          "unit_cost": 51.33,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Palillos de madera",
+          "quantity": 2.0,
+          "unit_cost": 110.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Papel antigrasa",
+          "quantity": 1.0,
+          "unit_cost": 101.2,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Airpack 1 libra",
+          "quantity": 1.0,
+          "unit_cost": 1244.1,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Carbon",
+          "quantity": 105.0,
+          "unit_cost": 10.34,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Sobres de salsa de tomate",
+          "quantity": 1.0,
+          "unit_cost": 258.82,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Salsa BBQ",
+          "quantity": 15.0,
+          "unit_cost": 25.2,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Limones",
+          "quantity": 2.0,
+          "unit_cost": 440.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Bollo limpio",
+          "quantity": 0.5,
+          "unit_cost": 3300.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Chicharron",
+          "quantity": 350.0,
+          "unit_cost": 30.05,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        }
+      ]
+    },
+    {
+      "correlativo": 3,
+      "name": "Chicharron ahumado al barril 250 gr",
+      "category": "Especialidades",
+      "margen_objetivo": 0.377464,
+      "planned_monthly_qty": 24.0,
+      "items": [
+        {
+          "element_type": "EMQ",
+          "item_name": "Servilleta",
+          "quantity": 4.0,
+          "unit_cost": 51.33,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Palillos de madera",
+          "quantity": 2.0,
+          "unit_cost": 110.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Papel antigrasa",
+          "quantity": 1.0,
+          "unit_cost": 101.2,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Airpack 1 libra",
+          "quantity": 1.0,
+          "unit_cost": 1244.1,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Carbon",
+          "quantity": 0.075,
+          "unit_cost": 10.34,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Sobres de salsa de tomate",
+          "quantity": 1.0,
+          "unit_cost": 258.82,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Salsa BBQ",
+          "quantity": 15.0,
+          "unit_cost": 25.2,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Limones",
+          "quantity": 2.0,
+          "unit_cost": 440.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Bollo limpio",
+          "quantity": 0.5,
+          "unit_cost": 3300.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Chicharron",
+          "quantity": 250.0,
+          "unit_cost": 30.05,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        }
+      ]
+    },
+    {
+      "correlativo": 2,
+      "name": "Chorizo de cerdo artesanal 100 gramos",
+      "category": "Entradas",
+      "margen_objetivo": 0.2,
+      "planned_monthly_qty": 32.0,
+      "items": [
+        {
+          "element_type": "EMQ",
+          "item_name": "Servilleta",
+          "quantity": 4.0,
+          "unit_cost": 51.33,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Palillos de madera",
+          "quantity": 2.0,
+          "unit_cost": 110.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Papel antigrasa",
+          "quantity": 1.0,
+          "unit_cost": 101.2,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Bandeja de icopor",
+          "quantity": 1.0,
+          "unit_cost": 352.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Carbon",
+          "quantity": 18.944770740172153,
+          "unit_cost": 10.34,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Sobres de salsa de tomate",
+          "quantity": 1.0,
+          "unit_cost": 258.82,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Salsa BBQ",
+          "quantity": 15.0,
+          "unit_cost": 25.2,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Limones",
+          "quantity": 1.0,
+          "unit_cost": 440.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Bollo limpio",
+          "quantity": 0.2,
+          "unit_cost": 3300.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Chorizo artesanal de cerdo",
+          "quantity": 63.14923580057385,
+          "unit_cost": 56.83,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        }
+      ]
+    },
+    {
+      "correlativo": 1,
+      "name": "Chorizo Santorrosano",
+      "category": "Entradas",
+      "margen_objetivo": 0.2,
+      "planned_monthly_qty": 36.0,
+      "items": [
+        {
+          "element_type": "EMQ",
+          "item_name": "Bandeja de icopor",
+          "quantity": 1.0,
+          "unit_cost": 352.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Papel antigrasa",
+          "quantity": 1.0,
+          "unit_cost": 101.2,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Servilleta",
+          "quantity": 4.0,
+          "unit_cost": 51.33,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "EMQ",
+          "item_name": "Palillos de madera",
+          "quantity": 2.0,
+          "unit_cost": 110.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Carbon",
+          "quantity": 15.725759158774533,
+          "unit_cost": 10.34,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Salsa BBQ",
+          "quantity": 10.0,
+          "unit_cost": 25.2,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Sobres de salsa de tomate",
+          "quantity": 1.0,
+          "unit_cost": 258.82,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Limones",
+          "quantity": 1.0,
+          "unit_cost": 440.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Bollo limpio",
+          "quantity": 0.2,
+          "unit_cost": 3300.0,
+          "unit_label": "Unidad",
+          "departamento": "Cocina"
+        },
+        {
+          "element_type": "ING",
+          "item_name": "Chorizo Santorrosano",
+          "quantity": 52.41919719591511,
+          "unit_cost": 56.24,
+          "unit_label": "Gramos",
+          "departamento": "Cocina"
+        }
+      ]
+    }
+  ],
+  "purchases": [
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Costilla de cerdo",
+      "proveedor": "éxito",
+      "compras": 12500.0,
+      "fletes": 0.0,
+      "cantidad": 500.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Costilla de cerdo",
+      "proveedor": "fazenda",
+      "compras": 41000.0,
+      "fletes": 0.0,
+      "cantidad": 1700.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Costilla de cerdo",
+      "proveedor": "megatiendas",
+      "compras": 12000.0,
+      "fletes": 0.0,
+      "cantidad": 500.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Costilla de cerdo",
+      "proveedor": "jumbo",
+      "compras": 14000.0,
+      "fletes": 0.0,
+      "cantidad": 500.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Chicharron",
+      "proveedor": "fazenda",
+      "compras": 8000.0,
+      "fletes": 0.0,
+      "cantidad": 500.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Chicharron",
+      "proveedor": "olimpica",
+      "compras": 28000.0,
+      "fletes": 0.0,
+      "cantidad": 1000.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Chicharron",
+      "proveedor": "parisiene",
+      "compras": 20000.0,
+      "fletes": 0.0,
+      "cantidad": 500.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Chicharron",
+      "proveedor": "jumbo",
+      "compras": 10000.0,
+      "fletes": 0.0,
+      "cantidad": 500.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Bollo limpio",
+      "proveedor": "ricura costeña",
+      "compras": 3000.0,
+      "fletes": 0.0,
+      "cantidad": 1.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Bollo limpio",
+      "proveedor": "afro delicias",
+      "compras": 3000.0,
+      "fletes": 0.0,
+      "cantidad": 1.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Lomo fino",
+      "proveedor": "parisiene",
+      "compras": 48000.0,
+      "fletes": 0.0,
+      "cantidad": 500.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Lomo fino",
+      "proveedor": "olimpica",
+      "compras": 92170.0,
+      "fletes": 0.0,
+      "cantidad": 1000.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Lomo fino",
+      "proveedor": "fazenda",
+      "compras": 35610.0,
+      "fletes": 0.0,
+      "cantidad": 1300.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Lomo fino",
+      "proveedor": "éxito",
+      "compras": 149058.0,
+      "fletes": 0.0,
+      "cantidad": 2100.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Lomo fino",
+      "proveedor": "megatiendas",
+      "compras": 30450.0,
+      "fletes": 0.0,
+      "cantidad": 500.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Lomo fino",
+      "proveedor": "oro rosso",
+      "compras": 35400.0,
+      "fletes": 0.0,
+      "cantidad": 500.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Punta anca",
+      "proveedor": "fazenda",
+      "compras": 54260.0,
+      "fletes": 0.0,
+      "cantidad": 2095.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Punta anca",
+      "proveedor": "éxito",
+      "compras": 133665.0,
+      "fletes": 0.0,
+      "cantidad": 2100.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Punta anca",
+      "proveedor": "supercerdo",
+      "compras": 19500.0,
+      "fletes": 0.0,
+      "cantidad": 1000.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Punta anca",
+      "proveedor": "makro",
+      "compras": 69900.0,
+      "fletes": 0.0,
+      "cantidad": 1000.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Pan brioche",
+      "proveedor": "éxito",
+      "compras": 6300.0,
+      "fletes": 0.0,
+      "cantidad": 4.0,
+      "unidad_medida": "Unidades"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Pan brioche",
+      "proveedor": "la fontana del pan",
+      "compras": 2600.0,
+      "fletes": 0.0,
+      "cantidad": 1.0,
+      "unidad_medida": "Unidades"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Pan brioche",
+      "proveedor": "la carnicirie",
+      "compras": 10000.0,
+      "fletes": 0.0,
+      "cantidad": 4.0,
+      "unidad_medida": "Unidades"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Queso cheddar",
+      "proveedor": "éxito",
+      "compras": 13340.0,
+      "fletes": 0.0,
+      "cantidad": 150.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Queso cheddar",
+      "proveedor": "olimpica",
+      "compras": 98000.0,
+      "fletes": 0.0,
+      "cantidad": 1000.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Queso cheddar",
+      "proveedor": "megatiendas",
+      "compras": 20000.0,
+      "fletes": 0.0,
+      "cantidad": 500.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Queso cheddar",
+      "proveedor": "jumbo",
+      "compras": 18000.0,
+      "fletes": 0.0,
+      "cantidad": 200.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Chorizo artesanal de cerdo",
+      "proveedor": "megatiendas",
+      "compras": 9600.0,
+      "fletes": 0.0,
+      "cantidad": 500.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Chorizo artesanal de cerdo",
+      "proveedor": "vida simple",
+      "compras": 31000.0,
+      "fletes": 0.0,
+      "cantidad": 600.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Chorizo artesanal de cerdo",
+      "proveedor": "euro supermercado",
+      "compras": 21000.0,
+      "fletes": 0.0,
+      "cantidad": 400.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Chorizo Santorrosano",
+      "proveedor": "jumbo",
+      "compras": 29000.0,
+      "fletes": 0.0,
+      "cantidad": 450.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Chorizo Santorrosano",
+      "proveedor": "makro",
+      "compras": 10500.0,
+      "fletes": 0.0,
+      "cantidad": 250.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Chorizo Santorrosano",
+      "proveedor": "éxito",
+      "compras": 27250.0,
+      "fletes": 0.0,
+      "cantidad": 450.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Chorizo Santorrosano",
+      "proveedor": "olimpica",
+      "compras": 21200.0,
+      "fletes": 0.0,
+      "cantidad": 480.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Limones",
+      "proveedor": "éxito",
+      "compras": 8000.0,
+      "fletes": 0.0,
+      "cantidad": 10.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Limones",
+      "proveedor": "d1",
+      "compras": 10000.0,
+      "fletes": 0.0,
+      "cantidad": 10.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Limones",
+      "proveedor": "olimpica",
+      "compras": 8900.0,
+      "fletes": 0.0,
+      "cantidad": 15.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Sobres de salsa de tomate",
+      "proveedor": "makro",
+      "compras": 26235.0,
+      "fletes": 0.0,
+      "cantidad": 102.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Sobres de salsa de tomate",
+      "proveedor": "mundo huevo",
+      "compras": 17500.0,
+      "fletes": 0.0,
+      "cantidad": 100.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Sobres de salsa de tomate",
+      "proveedor": "coopasan",
+      "compras": 26000.0,
+      "fletes": 0.0,
+      "cantidad": 100.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Azucar morena",
+      "proveedor": "éxito",
+      "compras": 6400.0,
+      "fletes": 0.0,
+      "cantidad": 1000.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Azucar morena",
+      "proveedor": "d1",
+      "compras": 3250.0,
+      "fletes": 0.0,
+      "cantidad": 1000.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Azucar morena",
+      "proveedor": "olimpica",
+      "compras": 4900.0,
+      "fletes": 0.0,
+      "cantidad": 1000.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Azucar morena",
+      "proveedor": "euro supermercado",
+      "compras": 4690.0,
+      "fletes": 0.0,
+      "cantidad": 1000.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Carbon",
+      "proveedor": "éxito",
+      "compras": 23000.0,
+      "fletes": 0.0,
+      "cantidad": 1500.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Carbon",
+      "proveedor": "olimpica",
+      "compras": 13400.0,
+      "fletes": 0.0,
+      "cantidad": 3000.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Carbon",
+      "proveedor": "euro supermercado",
+      "compras": 18000.0,
+      "fletes": 0.0,
+      "cantidad": 2500.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Carbon",
+      "proveedor": "parisiene",
+      "compras": 38000.0,
+      "fletes": 0.0,
+      "cantidad": 4500.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Pimienta negra molida",
+      "proveedor": "olimpica",
+      "compras": 31000.0,
+      "fletes": 0.0,
+      "cantidad": 79.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Pimienta negra molida",
+      "proveedor": "euro supermercado",
+      "compras": 24000.0,
+      "fletes": 0.0,
+      "cantidad": 56.7,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Pimienta negra molida",
+      "proveedor": "éxito",
+      "compras": 17050.0,
+      "fletes": 0.0,
+      "cantidad": 56.7,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Pimienta negra molida",
+      "proveedor": "makro",
+      "compras": 9800.0,
+      "fletes": 0.0,
+      "cantidad": 125.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Paprika ahumada",
+      "proveedor": "éxito",
+      "compras": 25450.0,
+      "fletes": 0.0,
+      "cantidad": 45.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Paprika ahumada",
+      "proveedor": "olimpica",
+      "compras": 16650.0,
+      "fletes": 0.0,
+      "cantidad": 56.7,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Paprika ahumada",
+      "proveedor": "jumbo",
+      "compras": 14000.0,
+      "fletes": 0.0,
+      "cantidad": 60.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Ajo en polvo",
+      "proveedor": "éxito",
+      "compras": 44100.0,
+      "fletes": 0.0,
+      "cantidad": 454.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Ajo en polvo",
+      "proveedor": "makro",
+      "compras": 35000.0,
+      "fletes": 0.0,
+      "cantidad": 298.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Ajo en polvo",
+      "proveedor": "euro supermercado",
+      "compras": 33130.0,
+      "fletes": 0.0,
+      "cantidad": 298.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Salsa BBQ",
+      "proveedor": "jumbo",
+      "compras": 16500.0,
+      "fletes": 0.0,
+      "cantidad": 1100.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Salsa BBQ",
+      "proveedor": "éxito",
+      "compras": 19000.0,
+      "fletes": 0.0,
+      "cantidad": 1100.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Salsa BBQ",
+      "proveedor": "olimpica",
+      "compras": 23000.0,
+      "fletes": 0.0,
+      "cantidad": 1000.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Sal marina gruesa",
+      "proveedor": "éxito",
+      "compras": 6610.0,
+      "fletes": 0.0,
+      "cantidad": 800.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Sal marina gruesa",
+      "proveedor": "d1",
+      "compras": 4400.0,
+      "fletes": 0.0,
+      "cantidad": 800.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Sal marina gruesa",
+      "proveedor": "olimpica",
+      "compras": 3500.0,
+      "fletes": 0.0,
+      "cantidad": 250.0,
+      "unidad_medida": "Gramos"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Servilleta",
+      "proveedor": "olimpica",
+      "compras": 3900.0,
+      "fletes": 0.0,
+      "cantidad": 180.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Servilleta",
+      "proveedor": "éxito",
+      "compras": 2200.0,
+      "fletes": 0.0,
+      "cantidad": 200.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Servilleta",
+      "proveedor": "d1",
+      "compras": 2200.0,
+      "fletes": 0.0,
+      "cantidad": 200.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Servilleta",
+      "proveedor": "jumbo",
+      "compras": 4700.0,
+      "fletes": 0.0,
+      "cantidad": 200.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "ING",
+      "supply_name": "Palillos de madera",
+      "proveedor": "mercado libre",
+      "compras": 10000.0,
+      "fletes": 0.0,
+      "cantidad": 100.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "EMQ",
+      "supply_name": "Papel antigrasa",
+      "proveedor": "berpa",
+      "compras": 11300.0,
+      "fletes": 0.0,
+      "cantidad": 100.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "EMQ",
+      "supply_name": "Papel antigrasa",
+      "proveedor": "ecopapel",
+      "compras": 33000.0,
+      "fletes": 0.0,
+      "cantidad": 100.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "EMQ",
+      "supply_name": "Papel antigrasa",
+      "proveedor": "purabox",
+      "compras": 38000.0,
+      "fletes": 0.0,
+      "cantidad": 100.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "EMQ",
+      "supply_name": "Airpack 1 libra",
+      "proveedor": "superdesechables del norte",
+      "compras": 1100.0,
+      "fletes": 0.0,
+      "cantidad": 1.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "EMQ",
+      "supply_name": "Bandeja de icopor",
+      "proveedor": "distritodo y mas",
+      "compras": 296.0,
+      "fletes": 0.0,
+      "cantidad": 1.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "EMQ",
+      "supply_name": "Bandeja de icopor",
+      "proveedor": "superdesechables del norte",
+      "compras": 8000.0,
+      "fletes": 0.0,
+      "cantidad": 50.0,
+      "unidad_medida": "Unidad"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "BD",
+      "supply_name": "Gaseosa coca cola",
+      "proveedor": "euro supermercado",
+      "compras": 20000.0,
+      "fletes": 0.0,
+      "cantidad": 6.0,
+      "unidad_medida": "Unidades"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "BD",
+      "supply_name": "Gaseosa coca cola",
+      "proveedor": "megatiendas",
+      "compras": 19000.0,
+      "fletes": 0.0,
+      "cantidad": 6.0,
+      "unidad_medida": "Unidades"
+    },
+    {
+      "fecha": "2026-07-08",
+      "category": "BD",
+      "supply_name": "Gaseosa coca cola",
+      "proveedor": "drogueria colsubsidio",
+      "compras": 14000.0,
+      "fletes": 0.0,
+      "cantidad": 6.0,
+      "unidad_medida": "Unidades"
+    }
+  ],
+  "sales": [
+    {
+      "fecha": "2026-06-05",
+      "cliente": "juan arco",
+      "medio_pago": "nequi",
+      "product_name": "Costilla BBQ 500 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 35000.0,
+      "descuento": 1500.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "maria jose",
+      "medio_pago": "nequi",
+      "product_name": "Hamburguesa Angus Clasica 200 gr",
+      "cantidad": 1.0,
+      "precio_unitario": 18000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "stiven vasquez",
+      "medio_pago": "nequi",
+      "product_name": "Costilla BBQ 500 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 35000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "laura gomez",
+      "medio_pago": "nequi",
+      "product_name": "Hamburguesa Angus Clasica 200 gr",
+      "cantidad": 2.0,
+      "precio_unitario": 18000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "luis perez",
+      "medio_pago": "efectivo",
+      "product_name": "Chorizo de cerdo artesanal 100 gramos",
+      "cantidad": 2.0,
+      "precio_unitario": 8000.0,
+      "descuento": 1000.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "camilo fuentes",
+      "medio_pago": "efectivo",
+      "product_name": "Costilla BBQ 400 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 25000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "mayra gomez",
+      "medio_pago": "nequi",
+      "product_name": "Punta de anca de res angus",
+      "cantidad": 1.0,
+      "precio_unitario": 30000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "claudia lopez",
+      "medio_pago": "efectivo",
+      "product_name": "chorizo + chicharron + gaseosa",
+      "cantidad": 1.0,
+      "precio_unitario": 27000.0,
+      "descuento": 0.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "marco aurelio",
+      "medio_pago": "efectivo",
+      "product_name": "1 chicharrones + 1 lomo fino +  1 costilla bbq + chorizo + 3 gaseosas",
+      "cantidad": 1.0,
+      "precio_unitario": 82000.0,
+      "descuento": 0.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "zonia blade",
+      "medio_pago": "nequi",
+      "product_name": "Costilla BBQ 1000 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 65000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "jackie chan",
+      "medio_pago": "nequi",
+      "product_name": "Costilla BBQ 1000 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 65000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "nicolas maduro",
+      "medio_pago": "nequi",
+      "product_name": "2 chicharrones + 2 lomo fino + 3 gaseosas",
+      "cantidad": 1.0,
+      "precio_unitario": 80000.0,
+      "descuento": 2500.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "mia khalifa",
+      "medio_pago": "efectivo",
+      "product_name": "Chorizo de cerdo artesanal 100 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 8000.0,
+      "descuento": 0.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "carmen perez",
+      "medio_pago": "efectivo",
+      "product_name": "Costilla BBQ 500 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 35000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "tania vargas",
+      "medio_pago": "nequi",
+      "product_name": "Punta de anca de res angus",
+      "cantidad": 1.0,
+      "precio_unitario": 30000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "teofilo gutierrez",
+      "medio_pago": "efectivo",
+      "product_name": "Chorizo Santorrosano",
+      "cantidad": 1.0,
+      "precio_unitario": 7000.0,
+      "descuento": 0.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "sheyla padilla",
+      "medio_pago": "nequi",
+      "product_name": "Hamburguesa Angus Clasica 200 gr",
+      "cantidad": 1.0,
+      "precio_unitario": 18000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "alberta sanchez",
+      "medio_pago": "nequi",
+      "product_name": "chorizo + chicharron + gaseosa",
+      "cantidad": 1.0,
+      "precio_unitario": 27000.0,
+      "descuento": 3000.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "carolay molina",
+      "medio_pago": "nequi",
+      "product_name": "Chicharron ahumado al barril 350 gr",
+      "cantidad": 1.0,
+      "precio_unitario": 30000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "selena gomez",
+      "medio_pago": "nequi",
+      "product_name": "Chicharron ahumado al barril 250 gr",
+      "cantidad": 1.0,
+      "precio_unitario": 20000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "rihana",
+      "medio_pago": "nequi",
+      "product_name": "lomo fino + chicharron + chorizo + 2 gas",
+      "cantidad": 1.0,
+      "precio_unitario": 47000.0,
+      "descuento": 0.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "rosa pacheco",
+      "medio_pago": "nequi",
+      "product_name": "Chorizo Santorrosano",
+      "cantidad": 2.0,
+      "precio_unitario": 7000.0,
+      "descuento": 0.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "lina toro",
+      "medio_pago": "efectivo",
+      "product_name": "chorizo + chicharron + gaseosa",
+      "cantidad": 1.0,
+      "precio_unitario": 27000.0,
+      "descuento": 0.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "arnoldo perez",
+      "medio_pago": "efectivo",
+      "product_name": "Costilla BBQ 400 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 25000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "carlos mancallo",
+      "medio_pago": "nequi",
+      "product_name": "Chorizo de cerdo artesanal 100 gramos",
+      "cantidad": 2.0,
+      "precio_unitario": 8000.0,
+      "descuento": 1500.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-05",
+      "cliente": "simon bolivar",
+      "medio_pago": "nequi",
+      "product_name": "Chicharron ahumado al barril 350 gr",
+      "cantidad": 1.0,
+      "precio_unitario": 30000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "juan arco",
+      "medio_pago": "nequi",
+      "product_name": "Costilla BBQ 500 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 35000.0,
+      "descuento": 1500.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "maria jose",
+      "medio_pago": "nequi",
+      "product_name": "Hamburguesa Angus Clasica 200 gr",
+      "cantidad": 2.0,
+      "precio_unitario": 18000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "stiven vasquez",
+      "medio_pago": "nequi",
+      "product_name": "Costilla BBQ 500 gramos",
+      "cantidad": 2.0,
+      "precio_unitario": 35000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "laura gomez",
+      "medio_pago": "nequi",
+      "product_name": "Hamburguesa Angus Clasica 200 gr",
+      "cantidad": 2.0,
+      "precio_unitario": 18000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "luis perez",
+      "medio_pago": "efectivo",
+      "product_name": "Chorizo de cerdo artesanal 100 gramos",
+      "cantidad": 2.0,
+      "precio_unitario": 8000.0,
+      "descuento": 1000.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "camilo fuentes",
+      "medio_pago": "efectivo",
+      "product_name": "Costilla BBQ 400 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 25000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "mayra gomez",
+      "medio_pago": "nequi",
+      "product_name": "Punta de anca de res angus",
+      "cantidad": 1.0,
+      "precio_unitario": 30000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "claudia lopez",
+      "medio_pago": "efectivo",
+      "product_name": "chorizo + chicharron + gaseosa",
+      "cantidad": 1.0,
+      "precio_unitario": 27000.0,
+      "descuento": 0.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "marco aurelio",
+      "medio_pago": "efectivo",
+      "product_name": "1 chicharrones + 1 lomo fino +  1 costilla bbq + chorizo + 3 gaseosas",
+      "cantidad": 2.0,
+      "precio_unitario": 82000.0,
+      "descuento": 0.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "zonia blade",
+      "medio_pago": "nequi",
+      "product_name": "Costilla BBQ 1000 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 65000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "jackie chan",
+      "medio_pago": "nequi",
+      "product_name": "Costilla BBQ 1000 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 65000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "nicolas maduro",
+      "medio_pago": "nequi",
+      "product_name": "2 chicharrones + 2 lomo fino + 3 gaseosas",
+      "cantidad": 1.0,
+      "precio_unitario": 80000.0,
+      "descuento": 2500.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "mia khalifa",
+      "medio_pago": "efectivo",
+      "product_name": "Chorizo de cerdo artesanal 100 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 8000.0,
+      "descuento": 0.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "carmen perez",
+      "medio_pago": "efectivo",
+      "product_name": "Costilla BBQ 500 gramos",
+      "cantidad": 2.0,
+      "precio_unitario": 35000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "tania vargas",
+      "medio_pago": "nequi",
+      "product_name": "Punta de anca de res angus",
+      "cantidad": 1.0,
+      "precio_unitario": 30000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "teofilo gutierrez",
+      "medio_pago": "efectivo",
+      "product_name": "Chorizo Santorrosano",
+      "cantidad": 2.0,
+      "precio_unitario": 7000.0,
+      "descuento": 0.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "sheyla padilla",
+      "medio_pago": "nequi",
+      "product_name": "Hamburguesa Angus Clasica 200 gr",
+      "cantidad": 1.0,
+      "precio_unitario": 18000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "alberta sanchez",
+      "medio_pago": "nequi",
+      "product_name": "chorizo + chicharron + gaseosa",
+      "cantidad": 1.0,
+      "precio_unitario": 27000.0,
+      "descuento": 3000.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "carolay molina",
+      "medio_pago": "nequi",
+      "product_name": "Chicharron ahumado al barril 350 gr",
+      "cantidad": 1.0,
+      "precio_unitario": 30000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "selena gomez",
+      "medio_pago": "nequi",
+      "product_name": "Chicharron ahumado al barril 250 gr",
+      "cantidad": 1.0,
+      "precio_unitario": 20000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "rihana",
+      "medio_pago": "nequi",
+      "product_name": "lomo fino + chicharron + chorizo + 2 gas",
+      "cantidad": 1.0,
+      "precio_unitario": 47000.0,
+      "descuento": 0.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "rosa pacheco",
+      "medio_pago": "nequi",
+      "product_name": "Chorizo Santorrosano",
+      "cantidad": 1.0,
+      "precio_unitario": 7000.0,
+      "descuento": 0.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "lina toro",
+      "medio_pago": "efectivo",
+      "product_name": "chorizo + chicharron + gaseosa",
+      "cantidad": 1.0,
+      "precio_unitario": 27000.0,
+      "descuento": 0.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "arnoldo perez",
+      "medio_pago": "efectivo",
+      "product_name": "Costilla BBQ 400 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 25000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "carlos mancallo",
+      "medio_pago": "nequi",
+      "product_name": "Hamburguesa Angus Clasica 200 gr",
+      "cantidad": 1.0,
+      "precio_unitario": 18000.0,
+      "descuento": 1500.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-06",
+      "cliente": "simon bolivar",
+      "medio_pago": "nequi",
+      "product_name": "Chicharron ahumado al barril 350 gr",
+      "cantidad": 1.0,
+      "precio_unitario": 30000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "juan arco",
+      "medio_pago": "nequi",
+      "product_name": "Costilla BBQ 500 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 35000.0,
+      "descuento": 1500.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "maria jose",
+      "medio_pago": "nequi",
+      "product_name": "Hamburguesa Angus Clasica 200 gr",
+      "cantidad": 2.0,
+      "precio_unitario": 18000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "stiven vasquez",
+      "medio_pago": "nequi",
+      "product_name": "Costilla BBQ 1200 gramos",
+      "cantidad": 2.0,
+      "precio_unitario": 75000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "laura gomez",
+      "medio_pago": "nequi",
+      "product_name": "Hamburguesa Angus Clasica 200 gr",
+      "cantidad": 2.0,
+      "precio_unitario": 18000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "luis perez",
+      "medio_pago": "efectivo",
+      "product_name": "Chorizo de cerdo artesanal 100 gramos",
+      "cantidad": 2.0,
+      "precio_unitario": 8000.0,
+      "descuento": 1000.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "camilo fuentes",
+      "medio_pago": "efectivo",
+      "product_name": "Costilla BBQ 400 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 25000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "mayra gomez",
+      "medio_pago": "nequi",
+      "product_name": "Punta de anca de res angus",
+      "cantidad": 1.0,
+      "precio_unitario": 30000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "claudia lopez",
+      "medio_pago": "efectivo",
+      "product_name": "chorizo + chicharron + gaseosa",
+      "cantidad": 1.0,
+      "precio_unitario": 27000.0,
+      "descuento": 0.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "marco aurelio",
+      "medio_pago": "efectivo",
+      "product_name": "1 chicharrones + 1 lomo fino +  1 costilla bbq + chorizo + 3 gaseosas",
+      "cantidad": 1.0,
+      "precio_unitario": 82000.0,
+      "descuento": 0.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "zonia blade",
+      "medio_pago": "nequi",
+      "product_name": "Costilla BBQ 1000 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 65000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "jackie chan",
+      "medio_pago": "nequi",
+      "product_name": "chorizo + chicharron + gaseosa",
+      "cantidad": 1.0,
+      "precio_unitario": 27000.0,
+      "descuento": 0.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "nicolas maduro",
+      "medio_pago": "nequi",
+      "product_name": "2 chicharrones + 2 lomo fino + 3 gaseosas",
+      "cantidad": 1.0,
+      "precio_unitario": 80000.0,
+      "descuento": 2500.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "mia khalifa",
+      "medio_pago": "efectivo",
+      "product_name": "Chorizo de cerdo artesanal 100 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 8000.0,
+      "descuento": 0.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "carmen perez",
+      "medio_pago": "efectivo",
+      "product_name": "Costilla BBQ 500 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 35000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "tania vargas",
+      "medio_pago": "nequi",
+      "product_name": "chorizo + chicharron + gaseosa",
+      "cantidad": 1.0,
+      "precio_unitario": 27000.0,
+      "descuento": 0.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "teofilo gutierrez",
+      "medio_pago": "efectivo",
+      "product_name": "Chorizo Santorrosano",
+      "cantidad": 1.0,
+      "precio_unitario": 7000.0,
+      "descuento": 0.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "sheyla padilla",
+      "medio_pago": "nequi",
+      "product_name": "2 chicharrones + 2 lomo fino + 3 gaseosas",
+      "cantidad": 1.0,
+      "precio_unitario": 80000.0,
+      "descuento": 0.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "alberta sanchez",
+      "medio_pago": "nequi",
+      "product_name": "chorizo + chicharron + gaseosa",
+      "cantidad": 1.0,
+      "precio_unitario": 27000.0,
+      "descuento": 3000.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "carolay molina",
+      "medio_pago": "nequi",
+      "product_name": "Chicharron ahumado al barril 350 gr",
+      "cantidad": 1.0,
+      "precio_unitario": 30000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "selena gomez",
+      "medio_pago": "nequi",
+      "product_name": "Chicharron ahumado al barril 250 gr",
+      "cantidad": 1.0,
+      "precio_unitario": 20000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "rihana",
+      "medio_pago": "nequi",
+      "product_name": "Chicharron ahumado al barril 350 gr",
+      "cantidad": 1.0,
+      "precio_unitario": 30000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "rosa pacheco",
+      "medio_pago": "nequi",
+      "product_name": "Chorizo Santorrosano",
+      "cantidad": 1.0,
+      "precio_unitario": 7000.0,
+      "descuento": 0.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "lina toro",
+      "medio_pago": "efectivo",
+      "product_name": "Costilla BBQ 1000 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 65000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "arnoldo perez",
+      "medio_pago": "efectivo",
+      "product_name": "Costilla BBQ 400 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 25000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "carlos mancallo",
+      "medio_pago": "nequi",
+      "product_name": "Chorizo de cerdo artesanal 100 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 8000.0,
+      "descuento": 1500.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-07",
+      "cliente": "simon bolivar",
+      "medio_pago": "nequi",
+      "product_name": "Chicharron ahumado al barril 350 gr",
+      "cantidad": 2.0,
+      "precio_unitario": 30000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "juan arco",
+      "medio_pago": "nequi",
+      "product_name": "Chorizo Santorrosano",
+      "cantidad": 1.0,
+      "precio_unitario": 7000.0,
+      "descuento": 1500.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "maria jose",
+      "medio_pago": "nequi",
+      "product_name": "Hamburguesa Angus Clasica 200 gr",
+      "cantidad": 2.0,
+      "precio_unitario": 18000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "stiven vasquez",
+      "medio_pago": "nequi",
+      "product_name": "Chorizo de cerdo artesanal 100 gramos",
+      "cantidad": 2.0,
+      "precio_unitario": 8000.0,
+      "descuento": 0.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "laura gomez",
+      "medio_pago": "nequi",
+      "product_name": "Hamburguesa Angus Clasica 200 gr",
+      "cantidad": 2.0,
+      "precio_unitario": 18000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "luis perez",
+      "medio_pago": "efectivo",
+      "product_name": "Chorizo de cerdo artesanal 100 gramos",
+      "cantidad": 2.0,
+      "precio_unitario": 8000.0,
+      "descuento": 1000.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "camilo fuentes",
+      "medio_pago": "efectivo",
+      "product_name": "Costilla BBQ 400 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 25000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "mayra gomez",
+      "medio_pago": "nequi",
+      "product_name": "Punta de anca de res angus",
+      "cantidad": 1.0,
+      "precio_unitario": 30000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "claudia lopez",
+      "medio_pago": "efectivo",
+      "product_name": "chorizo + chicharron + gaseosa",
+      "cantidad": 1.0,
+      "precio_unitario": 27000.0,
+      "descuento": 0.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "marco aurelio",
+      "medio_pago": "efectivo",
+      "product_name": "Punta de anca de res angus",
+      "cantidad": 1.0,
+      "precio_unitario": 30000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "zonia blade",
+      "medio_pago": "nequi",
+      "product_name": "Costilla BBQ 1000 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 65000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "jackie chan",
+      "medio_pago": "nequi",
+      "product_name": "Chorizo Santorrosano",
+      "cantidad": 1.0,
+      "precio_unitario": 7000.0,
+      "descuento": 0.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "nicolas maduro",
+      "medio_pago": "nequi",
+      "product_name": "2 chicharrones + 2 lomo fino + 3 gaseosas",
+      "cantidad": 1.0,
+      "precio_unitario": 80000.0,
+      "descuento": 2500.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "mia khalifa",
+      "medio_pago": "efectivo",
+      "product_name": "Chorizo de cerdo artesanal 100 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 8000.0,
+      "descuento": 0.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "carmen perez",
+      "medio_pago": "efectivo",
+      "product_name": "2 chicharrones + 2 lomo fino + 3 gaseosas",
+      "cantidad": 1.0,
+      "precio_unitario": 80000.0,
+      "descuento": 0.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "tania vargas",
+      "medio_pago": "nequi",
+      "product_name": "chorizo + chicharron + gaseosa",
+      "cantidad": 1.0,
+      "precio_unitario": 27000.0,
+      "descuento": 0.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "teofilo gutierrez",
+      "medio_pago": "efectivo",
+      "product_name": "Chorizo Santorrosano",
+      "cantidad": 1.0,
+      "precio_unitario": 7000.0,
+      "descuento": 0.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "sheyla padilla",
+      "medio_pago": "nequi",
+      "product_name": "chorizo + chicharron + gaseosa",
+      "cantidad": 1.0,
+      "precio_unitario": 27000.0,
+      "descuento": 0.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "alberta sanchez",
+      "medio_pago": "nequi",
+      "product_name": "chorizo + chicharron + gaseosa",
+      "cantidad": 1.0,
+      "precio_unitario": 27000.0,
+      "descuento": 3000.0,
+      "categoria": "Combos"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "carolay molina",
+      "medio_pago": "nequi",
+      "product_name": "Chicharron ahumado al barril 350 gr",
+      "cantidad": 1.0,
+      "precio_unitario": 30000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "selena gomez",
+      "medio_pago": "nequi",
+      "product_name": "Chicharron ahumado al barril 250 gr",
+      "cantidad": 1.0,
+      "precio_unitario": 20000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "rihana",
+      "medio_pago": "nequi",
+      "product_name": "Chicharron ahumado al barril 350 gr",
+      "cantidad": 1.0,
+      "precio_unitario": 30000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "rosa pacheco",
+      "medio_pago": "nequi",
+      "product_name": "Chorizo Santorrosano",
+      "cantidad": 1.0,
+      "precio_unitario": 7000.0,
+      "descuento": 0.0,
+      "categoria": "Entradas"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "lina toro",
+      "medio_pago": "efectivo",
+      "product_name": "Chicharron ahumado al barril 250 gr",
+      "cantidad": 1.0,
+      "precio_unitario": 20000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    },
+    {
+      "fecha": "2026-06-08",
+      "cliente": "arnoldo perez",
+      "medio_pago": "efectivo",
+      "product_name": "Costilla BBQ 400 gramos",
+      "cantidad": 1.0,
+      "precio_unitario": 25000.0,
+      "descuento": 0.0,
+      "categoria": "Especialidades"
+    }
+  ]
+}
