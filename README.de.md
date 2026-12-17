@@ -2,6 +2,8 @@
 
 🌐 **Sprache:** [English](README.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | **Deutsch** | [Italiano](README.it.md) | [日本語](README.ja.md) | [简体中文](README.zh.md)
 
+
+> **ERP-Suite-Update:** Dieses Repository enthält jetzt eine **Modulare Kostenrechnungssuite mit 5 Modulen** über `python main.py`: (1) Rezeptur-Kalkulation, Kardex & CVU (`desktop_app.py`), (2) Kostenstellenumlage/Abteilungen (`modules/app_departamentos.py`), (3) Prozesskostenrechnung Ø/FIFO (`modules/app_procesos.py`), (4) Fertigungsaufträge OT & Integralfall (`modules/app_ordenes_integral.py`) und (5) Plankostenrechnung, Abweichungen & PUC (`modules/app_estandar_puc.py`).
 **Native Python-Desktop-Anwendung (`Tkinter + Pillow + Matplotlib`)** auf Basis von **SQLite** mit **Live-Umschalter für 8 Sprachen (`engine/i18n.py`)**. Migriert und erweitert Excel-Kalkulationsmodelle (`BARRILAZO.xlsm` / `BARRIL_V2`) in eine vollständige Suite für **Produktkalkulation (mit Fotos & Firmenlogo)**, **Einkaufsbuch & gleitenden Durchschnitt (Kardex CPP)**, **Kosten-/Mengenszenarien**, **Break-Even-Analyse (CVU)**, **POS-Buchhaltung** und **3 Finanzberichte + KPI-Dashboard**.
 
 ---

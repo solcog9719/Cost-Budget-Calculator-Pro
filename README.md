@@ -1,89 +1,52 @@
-# Cost & Budget Calculator Pro — Accounting, Kardex & CVU Suite
+# Cost & Budget ERP Suite Pro — 5 Cost Accounting Modules
 
 🌐 **Language:** **English** | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | [日本語](README.ja.md) | [简体中文](README.zh.md)
 
-**Native Python desktop application (`Tkinter + Pillow + Matplotlib`)** backed by **SQLite**, with a **live 8-language switcher (`engine/i18n.py`)**, migrating and expanding Excel-based restaurant & production costing systems (`BARRILAZO.xlsm` / `BARRIL_V2`) into a full **Product Costing (with Photos & Business Logo)**, **Weighted Average Kardex**, **Cost/Quantity Scenarios**, **CVU Break-Even**, **POS Accounting**, and **3 Financial Statements + KPI Dashboard** suite.
+**Modular Python desktop ERP suite (`Tkinter + Pillow + Matplotlib + SQLite + OpenPyXL`)** launched from a unified corporate menu (`main.py`) covering **5 end-to-end cost accounting models**: **BOM/Recipe Costing & CVP**, **Departmental Cost Proration**, **Sequential Process Costing**, **Job Orders (`OT`) & Integral Costing**, and **Standard Costing, Variances & Colombian PUC Accounting**.
 
 ---
 
-## Key Features
+## ERP Suite Modules (`main.py`)
 
-- **Business Branding & Product Photography (`desktop_app.py` + Pillow):**
-  - Upload and persist a custom **Business Logo** in the top corporate header and update the business name anytime.
-  - Upload, preview, and manage **Photos for Every Costed Product** (stored safely under `data/media/` and embedded into visual catalog cards and Excel exports).
-- **Unit Costing Engine (`engine/costing.py`):**
-  - 5-element BOM/recipe breakdown: **Ingredients (`ING`)**, **Packaging (`EMQ`)**, **Beverages (`BD`)**, **Direct Labor (`MOD`)** by minute/hour with Colombia benefits factor (`1.4738`), and **Overhead (`CIF`)** allocation rates.
-  - Lot-to-unit conversion with spoilage/error margin (`precio_con_error = (precio_lote / unidades_lote) * (1 + margen_error)`).
-  - Switchable pricing formula: **Real Gross Margin on Selling Price** (`CPT / (1 - m)`) vs **Cost Markup** (`CPT * (1 + m)`).
-  - Fixed-cost proration across 8 frequencies (`semanal`, `quincenal`, `mensual`, `bimestral`, `trimestral`, `cuatrimestral`, `semestral`, `anual`) + switchable working-days calendar (`corregido`: `243` business days/yr vs `exacto_sheets`: `122`).
-- **Purchases Book & Weighted Average Kardex (`ui_kardex_compras.py` + `engine/kardex.py`):**
-  - Records purchases with freight (`compras + fletes`), suppliers, documents, and payment method (`efectivo`, `banco`, `credito`).
-  - Chronological **Promedio Ponderado (CPP)** ledger per supply, automatic stock deduction from POS sales recipes, shortage alerts, supplier share charts, and one-click catalog cost sync from live CPP.
-- **Cost & Quantity Scenarios + CVU Break-Even (`ui_escenarios_cvu.py` + `engine/scenarios_cvu.py`):**
-  - Global and per-ingredient price (`%`) and recipe quantity (`%`) sensitivity simulator showing `CPT` delta, new margin at current prices, and suggested target price.
-  - Full **Cost–Volume–Profit (CVU)** engine: Uniproduct & Weighted Multiproduct Break-Even (`Mensual`, `Quincenal`, `Semanal`), accounting proof (`Profit = $0`), Safety Margin, Operating Leverage (`GAO`), Target Profit solver, and classic CVU break-even curve.
-- **POS Accounting Ledger (`SistemaContableTab` + `engine/accounting.py`):**
-  - POS sales registry (`efectivo`, `nequi`, `transferencia`, `tarjeta`, `credito`) with automatic BOM Kardex consumption.
-  - Fixed-cost & payroll payments (`Pagado` / `Por Pagar`) + configurable opening balances and automated **Double-Entry Journal (`Debe == Haber`)**.
-- **3 Financial Statements & Executive KPI Dashboard (`EstadosFinancierosTab`):**
-  - **Income Statement (P&L):** Gross Sales → Net Sales → Kardex COGS → Gross Profit → Fixed Costs → EBITDA → Depreciation → EBIT → Taxes → Net Income.
-  - **Cash Flow Statement:** Opening Cash (`Cash + Bank`) → Inflows → Outflows → Net Cash Flow → Closing Cash/Digital balances.
-  - **Balance Sheet:** Auto-verified `SUMAS IGUALES = $0.00` integrating Cash, Kardex CPP Inventory, AR, Net PPE, AP, Taxes Payable, Debt, Initial Capital, and Net Income.
-  - **9-Sheet Excel Export (`engine/storage.py`):** Exports `RESUMEN_PRODUCTOS` (with embedded logo & product thumbnails), `RECETAS_BOM`, `INSUMOS`, `MANO_DE_OBRA`, `COSTOS_FIJOS`, `LIBRO_COMPRAS`, `KARDEX_RESUMEN`, `VENTAS_POS`, and `ESTADOS_FINANCIEROS`.
+| # | Module | Script | Core Capabilities |
+|---|---|---|---|
+| 1 | **Standard BOM Costing, CVU & Kardex** | `desktop_app.py` | 5-element recipes (`ING/EMQ/BD/MOD/CIF`), photos & logo, Colombia payroll (`1.4738`), CPP Kardex, CVU, POS & 3 Financial Statements (`8` live languages) |
+| 2 | **Departmental Cost Proration** | `modules/app_departamentos.py` | Homogeneous Sections: primary allocation, cascade secondary allocation (`m²`, quality hrs), procurement rates, WIP scenario & functional P&L |
+| 3 | **Sequential Process Costing** | `modules/app_procesos.py` | Multi-department equivalent units (`UE`), `CUE`, transferred-in costs under **No Beginning WIP**, **Weighted Average**, and **FIFO (`PEPS`)** |
+| 4 | **Job Orders (`OT`) & Integral Costing** | `modules/app_ordenes_integral.py` | Raw-material Kardex (`AVG`/`FIFO` with freight, insurance & discounts), fixed/piecework payroll (`PE 44.58%` / `CO ~46.83%`), shared-cost proration & `OT` CIF rate vs. actual |
+| 5 | **Standard Costing, Variances & PUC** | `modules/app_estandar_puc.py` | Standard card (`MPD`, `MOD` with allowance, `TStF + TStV`), **Kardex at Standard vs. Real** PUC entries (`1405/7105/2205`), **7 variances** & root-cause diagnostics |
 
 ---
 
 ## Architecture
 
 ```mermaid
-flowchart LR
-    SEED["BARRILAZO Real Data Seed<br/>data/seed_barrilazo.json"] --> DB["SQLite + Media Store<br/>engine/storage.py<br/>(data/costeo_barril.db + data/media/)"]
-    DB --> COST["Costing & Labor Engine<br/>engine/costing.py"]
-    DB --> KAR["Weighted Avg Kardex<br/>engine/kardex.py"]
-    DB --> SCV["Scenarios & CVU<br/>engine/scenarios_cvu.py"]
-    KAR --> ACC["Accounting & 3 Statements<br/>engine/accounting.py"]
-    DB --> ACC
-    COST --> UI["Tkinter + Matplotlib Desktop UI<br/>desktop_app.py (10 Tabs)"]
-    KAR --> UI
-    SCV --> UI
-    ACC --> UI
+flowchart TB
+    L["Unified Suite Launcher<br/>main.py / launch_erp.py"] --> M1["1. BOM Costing, Kardex & CVU<br/>desktop_app.py + engine/*"]
+    L --> M2["2. Departmental Proration<br/>modules/app_departamentos.py<br/>engines/departamentos.py"]
+    L --> M3["3. Process Costing (AVG / FIFO)<br/>modules/app_procesos.py<br/>engines/procesos.py"]
+    L --> M4["4. Job Orders (OT) & Integral<br/>modules/app_ordenes_integral.py<br/>engines/ordenes_integral.py"]
+    L --> M5["5. Standard Costs & PUC<br/>modules/app_estandar_puc.py<br/>engines/estandar_puc.py"]
 ```
-
----
-
-## Desktop Tabs (10 Modules)
-
-| # | Tab | Highlights |
-|---|---|---|
-| 1 | **Dashboard** | KPI cards + 4 Matplotlib charts (Price vs CPT, Cost Breakdown, Fixed Costs, Unit Profit & Margin) |
-| 2 | **Costing (+ Photo)** | Product photo uploader, recipe builder (`ING/EMQ/BD/MOD/CIF`), Margin vs Markup pricing |
-| 3 | **Catalog** | Visual product card gallery with thumbnails + Monthly Sales Budget & Break-Even simulator |
-| 4 | **Supplies** | CRUD for Ingredients, Packaging, and Beverages with spoilage margin |
-| 5 | **Labor (MOD)** | Payroll surcharge factor (`1.4738`), workdays calendar, hourly & per-minute rates |
-| 6 | **Fixed Costs** | Frequency-prorated fixed costs + category breakdown + editable CIF rates |
-| 7 | **Purchases & Kardex** | Purchase book (with freight), Weighted Average Kardex ledger, supplier analytics |
-| 8 | **Scenarios & CVP** | Ingredient cost/qty simulator + Uniproduct/Multiproduct CVP & break-even chart |
-| 9 | **Accounting (POS)** | POS sales (auto-Kardex deduction), fixed-cost payments, double-entry journal & opening balances |
-| 10 | **3 Fin. Statements & KPIs** | Income Statement, Cash Flow, balanced Balance Sheet (`$0.00`), KPI cards & 4 executive charts |
 
 ---
 
 ## Quick Start & Tests
 
 ```powershell
-git clone <REPOSITORY_URL>
-cd calculadora-costos-pro
+git clone https://github.com/solcog9719/Cost-Budget-Calculator-Pro.git
+cd Cost-Budget-Calculator-Pro
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 
-# Launch Desktop App
-.\.venv\Scripts\python.exe desktop_app.py
-# Or silent Windows launch
-.\.venv\Scripts\pythonw.exe desktop_app.py
-# Or double-click run_app.bat
+# Launch the 5-Module Cost Accounting ERP Suite
+.\.venv\Scripts\python.exe main.py
 
-# Run automated test suite
+# Or launch Module 1 directly (legacy standalone app)
+.\.venv\Scripts\python.exe desktop_app.py
+
+# Run full automated test suite (Module 1 + all 4 new ERP engines)
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
@@ -92,50 +55,36 @@ pip install -r requirements.txt
 ## Repository Structure
 
 ```text
-├── desktop_app.py                       # Main Tkinter app (10 tabs, business logo, dark theme)
-├── ui_kardex_compras.py                 # Purchases book, Weighted Avg Kardex & supplier charts
-├── ui_escenarios_cvu.py                 # Price/Qty sensitivity scenarios & CVU break-even UI
-├── ui_contable_estados.py               # POS accounting, double-entry journal & 3 Financial Statements
-├── launch_calculadora.py                # Menu Maestro Pro launcher
-├── run_app.bat                          # One-click Windows launcher (pythonw)
-├── requirements.txt                     # Python dependencies (Pillow, Matplotlib, OpenPyXL, Pandas, Pytest)
-├── README.md                            # English repository documentation
-├── README.es.md                         # Spanish repository documentation
-├── README.pt.md                         # Portuguese repository documentation
-├── README.fr.md                         # French repository documentation
-├── README.de.md                         # German repository documentation
-├── README.it.md                         # Italian repository documentation
-├── README.ja.md                         # Japanese repository documentation
-├── README.zh.md                         # Simplified Chinese repository documentation
-├── LICENSE                              # MIT License
-├── .gitignore                           # Excludes .venv, SQLite runtime DB, uploaded media & .xlsm/.xlsx
-├── data/
-│   └── seed_barrilazo.json              # Initial operational dataset (14 products, 24 supplies, 78 purchases, 102 sales)
-├── engine/
+├── main.py                              # Unified 5-module Cost ERP Suite Launcher
+├── launch_erp.py                        # Windowless ERP Suite launcher
+├── ui_theme.py                          # Shared dark corporate UI helpers & styling
+├── desktop_app.py                       # Module 1: BOM Costing, Kardex, CVU & 3 Statements (10 tabs)
+├── ui_kardex_compras.py                 # Module 1: Purchases book, Weighted Avg Kardex & charts
+├── ui_escenarios_cvu.py                 # Module 1: Sensitivity scenarios & CVU break-even UI
+├── ui_contable_estados.py               # Module 1: POS accounting, double-entry journal & Statements
+├── launch_calculadora.py                # Module 1 direct launcher
+├── run_app.bat                          # One-click Windows launcher
+├── engines/
 │   ├── __init__.py
-│   ├── i18n.py                          # Live 8-language dictionary & persisted UI language preference
-│   ├── costing.py                       # BOM costing, MOD factor, workdays & fixed-cost proration
-│   ├── kardex.py                        # Weighted Average (CPP) Kardex & supplier summaries
-│   ├── scenarios_cvu.py                 # Ingredient sensitivity & CVU modeling
-│   ├── accounting.py                    # Double-entry accounting & 3 Financial Statements
-│   └── storage.py                       # SQLite repository, media storage & 9-sheet Excel export
-├── docs/
-│   ├── ARQUITECTURA_COSTEO_Y_BARRIL.md  # Costing formulas, BOM, MOD factor & BARRILAZO migration
-│   ├── KARDEX_Y_CVU.md                  # Weighted Avg Kardex math, Scenarios & CVU break-even model
-│   ├── CONTABILIDAD_Y_ESTADOS.md        # Accounting identities, journal & 3 Financial Statements
-│   └── GUIA_USUARIO.md                  # Step-by-step user manual
-└── tests/
-    └── test_costing.py                  # Automated unit & integration tests (8 passing cases)
+│   ├── departamentos.py                 # Module 2: Primary/secondary allocation, WIP & functional P&L
+│   ├── procesos.py                      # Module 3: Sequential No-II, Weighted Avg & FIFO (PEPS)
+│   ├── ordenes_integral.py              # Module 4: OT job sheets, Kardex (flete/seguro/dcto) & payroll PE/CO
+│   └── estandar_puc.py                  # Module 5: Standard specs, PUC (1405/7105/2205) & 7 variances
+├── modules/
+│   ├── app_departamentos.py             # Tkinter + Matplotlib UI for Module 2
+│   ├── app_procesos.py                  # Tkinter + Matplotlib UI for Module 3
+│   ├── app_ordenes_integral.py          # Tkinter + Matplotlib UI for Module 4
+│   └── app_estandar_puc.py              # Tkinter + Matplotlib UI for Module 5
+├── engine/                              # Module 1 SQLite, i18n (8 languages), BOM & accounting engines
+├── data/
+│   └── seed_barrilazo.json              # Module 1 initial dataset
+├── docs/                                # Detailed Spanish technical manuals
+├── tests/
+│   ├── test_costing.py                  # Module 1 tests
+│   └── test_engines.py                  # ERP engines (Modules 2–5) exact template tests
+├── requirements.txt                     # Pillow, Matplotlib, OpenPyXL, Pandas, Pytest
+└── LICENSE                              # MIT License
 ```
-
----
-
-## Technical Reference (Spanish Docs)
-
-- [Architecture, Costing, Direct Labor & Photos (ES)](docs/ARQUITECTURA_COSTEO_Y_BARRIL.md)
-- [Weighted Average Kardex, Scenarios & CVU/CVP (ES)](docs/KARDEX_Y_CVU.md)
-- [Accounting & 3 Financial Statements (ES)](docs/CONTABILIDAD_Y_ESTADOS.md)
-- [User Operations Guide (ES)](docs/GUIA_USUARIO.md)
 
 ---
 

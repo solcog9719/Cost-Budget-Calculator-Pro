@@ -2,6 +2,8 @@
 
 🌐 **Idioma:** [English](README.md) | [Español](README.es.md) | **Português** | [Français](README.fr.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | [日本語](README.ja.md) | [简体中文](README.zh.md)
 
+
+> **Atualização Suite ERP:** Este repositório agora integra uma **Suíte Modular de Contabilidade de Custos com 5 módulos** executada via `python main.py`: (1) Calculadora Padrão/BOM & CVU (`desktop_app.py`), (2) Rateio por Departamentos (`modules/app_departamentos.py`), (3) Custos por Processos AVG/PEPS (`modules/app_procesos.py`), (4) Ordens de Produção OT & Caso Integral (`modules/app_ordenes_integral.py`), e (5) Custos Padrão, Variações & Contabilização PUC (`modules/app_estandar_puc.py`).
 **Aplicação nativa de desktop em Python (`Tkinter + Pillow + Matplotlib`)** com banco de dados **SQLite** e **seletor ao vivo em 8 idiomas (`engine/i18n.py`)**, migrando e expandindo sistemas de custeio em Excel (`BARRILAZO.xlsm` / `BARRIL_V2`) para uma suíte completa de **Custeio de Produtos (com Fotos e Logotipo)**, **Livro de Compras & Kardex Custo Médio Ponderado (CPP)**, **Cenários de Custos e Quantidades**, **Ponto de Equilíbrio CVU**, **Contabilidade POS** e **3 Demonstrações Financeiras + Dashboard KPI**.
 
 ---

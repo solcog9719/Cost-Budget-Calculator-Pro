@@ -2,6 +2,8 @@
 
 🌐 **语言:** [English](README.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | [日本語](README.ja.md) | **简体中文**
 
+
+> **ERP 套件升级：** 本仓库现已扩展为通过 `python main.py` 启动的 **5 模块集成成本会计 ERP 套件**：(1) 配方成本、Kardex 与本量利 CVU (`desktop_app.py`)、(2) 部门成本分摊 (`modules/app_departamentos.py`)、(3) 分步法成本核算·加权平均/FIFO (`modules/app_procesos.py`)、(4) 生产工单 OT 与综合成本 (`modules/app_ordenes_integral.py`)、(5) 标准成本、差异分析与 PUC 会计分录 (`modules/app_estandar_puc.py`)。
 **原生 Python 桌面应用（`Tkinter + Pillow + Matplotlib`）**，基于 **SQLite** 数据库并内置 **8 种语言实时切换器（`engine/i18n.py`）**。将 Excel 成本核算系统（`BARRILAZO.xlsm` / `BARRIL_V2`）完整迁移并升级为集 **产品成本与配方管理（支持产品图片与企业 Logo）**、**采购账簿与加权平均库存台账 (Kardex CPP)**、**价格与用量敏感性情景模拟**、**本量利保本分析 (CVU)**、**POS 会计记账系统** 与 **三大财务报表及 KPI 仪表盘** 于一体的专业桌面套件。
 
 ---

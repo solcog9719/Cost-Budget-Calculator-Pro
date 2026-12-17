@@ -2,6 +2,8 @@
 
 🌐 **Langue :** [English](README.md) | [Español](README.es.md) | [Português](README.pt.md) | **Français** | [Deutsch](README.de.md) | [Italiano](README.it.md) | [日本語](README.ja.md) | [简体中文](README.zh.md)
 
+
+> **Mise à jour Suite ERP :** Ce dépôt intègre désormais une **Suite Modulaire de Comptabilité Analytique en 5 modules** lancée via `python main.py` : (1) Coût Standard/Recettes & CVU (`desktop_app.py`), (2) Répartition par Départements (`modules/app_departamentos.py`), (3) Coût par Processus CMP/FIFO (`modules/app_procesos.py`), (4) Ordres de Fabrication OT & Cas Intégral (`modules/app_ordenes_integral.py`), et (5) Coûts Standards, Écarts & Comptabilité PUC (`modules/app_estandar_puc.py`).
 **Application desktop Python native (`Tkinter + Pillow + Matplotlib`)** adossée à **SQLite** avec **sélecteur en direct de 8 langues (`engine/i18n.py`)**, migrant et enrichissant des systèmes Excel (`BARRILAZO.xlsm` / `BARRIL_V2`) vers une suite complète : **Calcul de Coût Produit (avec Photos & Logo)**, **Livre d'Achats & Kardex Coût Moyen Pondéré (CMP)**, **Scénarios Coûts/Quantités**, **Seuil de Rentabilité CVU**, **Comptabilité POS** et **3 États Financiers + Tableau de Bord KPI**.
 
 ---

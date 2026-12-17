@@ -2,6 +2,8 @@
 
 🌐 **Lingua:** [English](README.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | **Italiano** | [日本語](README.ja.md) | [简体中文](README.zh.md)
 
+
+> **Aggiornamento Suite ERP:** Questo repository include ora una **Suite Modulare di Contabilità Industriale in 5 moduli** avviabile con `python main.py`: (1) Calcolatore Ricette/BOM & CVU (`desktop_app.py`), (2) Ripartizione per Reparti (`modules/app_departamentos.py`), (3) Costi per Processo Media/FIFO (`modules/app_procesos.py`), (4) Ordini di Produzione OT & Caso Integrale (`modules/app_ordenes_integral.py`) e (5) Costi Standard, Scostamenti & PUC (`modules/app_estandar_puc.py`).
 **Applicazione desktop Python nativa (`Tkinter + Pillow + Matplotlib`)** basata su **SQLite** con **selettore live in 8 lingue (`engine/i18n.py`)**, che migra ed espande sistemi di calcolo costi Excel (`BARRILAZO.xlsm` / `BARRIL_V2`) in una suite completa di **Costificazione Prodotti (con Foto & Logo Aziendale)**, **Registro Acquisti & Kardex Media Ponderata (CPP)**, **Scenari Costi/Quantità**, **Punto di Pareggio CVU**, **Contabilità POS** e **3 Bilanci Finanziari + Dashboard KPI**.
 
 ---

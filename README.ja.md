@@ -2,6 +2,8 @@
 
 🌐 **言語:** [English](README.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Italiano](README.it.md) | **日本語** | [简体中文](README.zh.md)
 
+
+> **ERPスイート更新:** 本リポジトリは `python main.py` から起動できる**5モジュール統合・原価計算ERPスイート**へ拡張されました：(1) レシピ原価・Kardex・CVU (`desktop_app.py`)、(2) 部門別配賦計算 (`modules/app_departamentos.py`)、(3) 工程別原価計算・平均法/FIFO (`modules/app_procesos.py`)、(4) 製造指図書OT・総合原価 (`modules/app_ordenes_integral.py`)、(5) 標準原価・差異分析・PUC仕訳 (`modules/app_estandar_puc.py`)。
 **Python ネイティブデスクトップアプリ (`Tkinter + Pillow + Matplotlib`)** + **SQLite** + **8言語ライブ切替 (`engine/i18n.py`)**。Excelベースの原価計算システム（`BARRILAZO.xlsm` / `BARRIL_V2`）を刷新し、**製品原価計算（写真＆企業ロゴ対応）**、**仕入帳＆総平均法 Kardex (CPP)**、**原価・数量シナリオ分析**、**損益分岐点 (CVU/CVP)**、**POS会計**、**財務三表＋KPIダッシュボード**を統合しました。
 
 ---
